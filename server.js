@@ -42,8 +42,12 @@ const app = express();
 const server = http.createServer(app);
 
 // CORS origins
-const CORS_ORIGINS = [process.env.FRONTEND_URL].filter(Boolean);
-
+const CORS_ORIGINS = [
+    process.env.FRONTEND_URL, 
+    'https://intervue-mate-frontend.vercel.app', 
+    'http://localhost:5173', 
+    'http://localhost:5174'
+].filter(Boolean);
 // Socket.IO setup
 const io = new Server(server, {
     cors: {
