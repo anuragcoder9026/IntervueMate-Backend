@@ -8,11 +8,12 @@ const sendTokenResponse = (user, statusCode, res) => {
         expiresIn: '30d'
     });
 
+    const isProduction = process.env.NODE_ENV === 'production' || process.env.RAILWAY_ENVIRONMENT || true;
     const options = {
         expires: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000), // 30 days
         httpOnly: true,
-        secure: process.env.NODE_ENV === 'production',
-        sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax'
+        secure: isProduction,
+        sameSite: isProduction ? 'none' : 'lax'
     };
 
     res.status(statusCode)
@@ -93,11 +94,12 @@ exports.login = async (req, res, next) => {
 // @route   GET /api/auth/logout
 // @access  Private
 exports.logout = async (req, res, next) => {
+    const isProduction = process.env.NODE_ENV === 'production' || process.env.RAILWAY_ENVIRONMENT || true;
     res.cookie('token', 'none', {
         expires: new Date(Date.now() + 10 * 1000),
         httpOnly: true,
-        secure: process.env.NODE_ENV === 'production',
-        sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax'
+        secure: isProduction,
+        sameSite: isProduction ? 'none' : 'lax'
     });
 
     res.status(200).json({
@@ -176,11 +178,12 @@ exports.googleAuthCallback = (req, res) => {
         expiresIn: '30d'
     });
 
+    const isProduction = process.env.NODE_ENV === 'production' || process.env.RAILWAY_ENVIRONMENT || true;
     const options = {
         expires: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000),
         httpOnly: true,
-        secure: process.env.NODE_ENV === 'production',
-        sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax'
+        secure: isProduction,
+        sameSite: isProduction ? 'none' : 'lax'
     };
 
     res.cookie('token', token, options);
