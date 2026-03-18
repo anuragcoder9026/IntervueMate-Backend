@@ -2,6 +2,15 @@ const User = require('../models/User');
 const { cloudinary } = require('../config/cloudinary');
 const supabase = require('../config/supabase');
 const pdf = require('pdf-parse');
+const Repost = require('../models/Repost');
+const Post = require('../models/Post');
+const Feedback = require('../models/Feedback');
+const QuizAttempt = require('../models/QuizAttempt');
+const Groq = require('groq-sdk');
+const { createNotification } = require('./notificationController');
+
+const groq = new Groq({ apiKey: process.env.GROQ_API_KEY || '' });
+const GROQ_MODEL = process.env.GROQ_MODEL || 'llama-3.3-70b-versatile';
 
 // @desc    Follow a user
 // @route   PUT /api/users/:id/follow
@@ -33,6 +42,17 @@ exports.followUser = async (req, res) => {
 
         await userToFollow.updateOne({ $push: { followers: req.user.id } });
         await currentUser.updateOne({ $push: { following: req.params.id } });
+
+        // Create notification
+        await createNotification({
+            recipient: req.params.id,
+            sender: req.user.id,
+            category: 'social',
+            type: 'follow',
+            relatedId: req.user.id,
+            relatedType: 'User',
+            message: `${currentUser.name} started following you`
+        });
 
         res.status(200).json({
             success: true,
@@ -81,11 +101,19 @@ exports.unfollowUser = async (req, res) => {
 exports.getUserByHandle = async (req, res) => {
     try {
         const user = await User.findOne({ userId: req.params.handle })
-            .populate('followers', 'name avatar headline')
-            .populate('following', 'name avatar headline');
+            .populate('followers', 'name avatar headline userId')
+            .populate('following', 'name avatar headline userId');
 
         if (!user) {
             return res.status(404).json({ success: false, error: 'User not found' });
+        }
+
+        // Increment profile views if viewer is not the profile owner
+        // Check for authenticated user first, then anonymous
+        const viewerId = req.user ? req.user.id.toString() : null;
+        if (viewerId !== user._id.toString()) {
+            user.profileViews = (user.profileViews || 0) + 1;
+            await user.save();
         }
 
         res.status(200).json({
@@ -103,11 +131,18 @@ exports.getUserByHandle = async (req, res) => {
 exports.getUserProfile = async (req, res) => {
     try {
         const user = await User.findById(req.params.id)
-            .populate('followers', 'name avatar headline')
-            .populate('following', 'name avatar headline');
+            .populate('followers', 'name avatar headline userId')
+            .populate('following', 'name avatar headline userId');
 
         if (!user) {
             return res.status(404).json({ success: false, error: 'User not found' });
+        }
+
+        // Increment profile views if viewer is not the profile owner
+        const viewerId = req.user ? req.user.id.toString() : null;
+        if (viewerId !== user._id.toString()) {
+            user.profileViews = (user.profileViews || 0) + 1;
+            await user.save();
         }
 
         res.status(200).json({
@@ -129,6 +164,10 @@ exports.updateUserProfile = async (req, res) => {
             location: req.body.location,
             education: req.body.education,
             website: req.body.website,
+            about: req.body.about,
+            skills: req.body.skills,
+            experience: req.body.experience,
+            achievements: req.body.achievements,
             role: req.body.role
         };
 
@@ -376,6 +415,185 @@ exports.getActivity = async (req, res) => {
         });
     } catch (err) {
         console.error('Get Activity Error:', err);
+        res.status(500).json({ success: false, error: 'Server Error' });
+    }
+};
+
+// @desc    Get user posts and reposts
+// @route   GET /api/users/:id/posts
+// @access  Public
+exports.getPostsByUser = async (req, res) => {
+    try {
+        const userId = req.params.id;
+
+        // Get direct posts
+        const posts = await Post.find({ author: userId })
+            .populate('author', 'name avatar role userId headline isOnline')
+            .lean();
+
+        // Get reposts
+        const reposts = await Repost.find({ userId: userId })
+            .populate('userId', 'name avatar role userId headline isOnline')
+            .populate({
+                path: 'repostId',
+                populate: [
+                    { path: 'author', select: 'name avatar role userId headline isOnline' },
+                    { path: 'groupId', select: 'name description coverImage logo privacy members admins joinRequests category website tags createdAt groupId' }
+                ]
+            })
+            .lean();
+
+        const formattedReposts = reposts.map(r => {
+            if (!r.repostId) return null;
+            return {
+                ...r.repostId,
+                _id: r._id,
+                isRepost: true,
+                repostUser: r.userId,
+                repostContent: r.repostContent,
+                createdAt: r.createdAt,
+                originalPostId: r.repostId._id
+            };
+        }).filter(r => r !== null);
+
+        const allPosts = [...posts, ...formattedReposts]
+            .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+        res.status(200).json({
+            success: true,
+            count: allPosts.length,
+            data: allPosts
+        });
+    } catch (err) {
+        console.error('Get User Posts Error:', err);
+        res.status(500).json({ success: false, error: 'Server Error' });
+    }
+};
+
+// @desc    Generate AI Snapshot for the user
+// @route   POST /api/users/profile/ai-snapshot
+// @access  Private
+exports.getAISnapshot = async (req, res) => {
+    try {
+        const user = await User.findById(req.user.id);
+        if (!user) {
+            return res.status(404).json({ success: false, error: 'User not found' });
+        }
+
+        // 1. Gather Data
+        const feedbacks = await Feedback.find({ user: req.user.id }).sort({ createdAt: -1 }).limit(10);
+        const quizAttempts = await QuizAttempt.find({ user: req.user.id, status: 'finished' }).populate('quiz').sort({ completedAt: -1 }).limit(10);
+
+        const resumeInfo = user.resumeInfo || 'No detailed resume info available';
+        const interviewData = feedbacks.map(f => ({
+            score: f.overallScore,
+            summary: f.performanceSummary,
+            strengths: f.strengths,
+            improvements: f.improvements
+        }));
+
+        const quizData = quizAttempts.map(q => ({
+            title: q.quiz?.title || 'Unknown Quiz',
+            score: q.score,
+            total: q.totalQuestions
+        }));
+
+        // 2. Prepare AI Prompt
+        const prompt = `You are a professional career coach and talent analyst. Based on the following user data from "InterviewMate", generate a comprehensive "AI Snapshot" of their professional profile and readiness.
+
+DATA:
+- Resume Background: ${resumeInfo}
+- Recent Interview Feedbacks: ${JSON.stringify(interviewData)}
+- Recent Quiz Performances: ${JSON.stringify(quizData)}
+
+Return ONLY a valid JSON object with the following structure, no markdown, no conversational text:
+{
+    "career_readiness": {
+        "score": number (0-100),
+        "level": "string (e.g. Junior, Mid, Senior, Expert)",
+        "label": "string (e.g. Job Ready, Needs Practice, Highly Competitive)"
+    },
+    "technical_proficiency": [
+        { "skill": "string", "rating": number (0-100) }
+    ],
+    "interview_performance": {
+        "summary": "string (concise analyst summary)",
+        "comm_score": number (0-100),
+        "logic_score": number (0-100)
+    },
+    "top_traits": ["string", "string", "string"],
+    "action_plan": ["string (step 1)", "string (step 2)"],
+    "summary_verdict": "string (1-2 sentences overall takeaway)"
+}
+
+Keep it professional, insightful, and data-driven. If data is sparse, give a conservative but encouraging snapshot.`;
+
+        // 3. Call AI
+        const completion = await groq.chat.completions.create({
+            model: GROQ_MODEL,
+            messages: [{ role: 'user', content: prompt }],
+            temperature: 0.7,
+            max_tokens: 1000
+        });
+
+        const snapshotText = completion.choices[0].message.content;
+        let aiSnapshot = {};
+
+        try {
+            aiSnapshot = JSON.parse(snapshotText.replace(/```json/gi, '').replace(/```/gi, '').trim());
+        } catch (e) {
+            console.error('Failed to parse AI Snapshot JSON:', snapshotText);
+            return res.status(500).json({ success: false, error: 'Failed to generate a valid snapshot format.' });
+        }
+
+        // 4. Save to User
+        user.aiSnapshot = aiSnapshot;
+        await user.save();
+
+        res.status(200).json({
+            success: true,
+            data: aiSnapshot
+        });
+
+    } catch (err) {
+        console.error('Get AI Snapshot Error:', err);
+        res.status(500).json({ success: false, error: 'Server Error during AI Snapshot generation' });
+    }
+};
+
+// @desc    Get suggested users to follow
+// @route   GET /api/users/profile/suggested
+// @access  Private
+exports.getSuggestedUsers = async (req, res) => {
+    try {
+        const currentUser = await User.findById(req.user.id);
+        
+        if (!currentUser) {
+            return res.status(404).json({ success: false, error: 'User not found' });
+        }
+
+        // Users to exclude: current user, users already followed, and users you blocked
+        const excludeIds = [
+            req.user.id,
+            ...(currentUser.following || []),
+            ...(currentUser.blockedUsers || [])
+        ];
+
+        // Suggest users not in the exclude list and who haven't blocked current user
+        const suggestions = await User.find({
+            _id: { $nin: excludeIds },
+            blockedBy: { $ne: req.user.id }
+        })
+        .select('name userId avatar headline skills followers')
+        .limit(5)
+        .sort({ updatedAt: -1 });
+
+        res.status(200).json({
+            success: true,
+            data: suggestions
+        });
+    } catch (err) {
+        console.error('Get Suggested Users Error:', err);
         res.status(500).json({ success: false, error: 'Server Error' });
     }
 };

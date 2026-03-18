@@ -1,5 +1,6 @@
 const Post = require('../models/Post');
 const User = require('../models/User');
+const { createNotification } = require('./notificationController');
 const Comment = require('../models/Comment');
 const supabase = require('../config/supabase');
 const { cloudinary } = require('../config/cloudinary');
@@ -236,6 +237,99 @@ exports.createPost = async (req, res, next) => {
             $push: { posts: post._id }
         });
 
+        if (global.debugLog) {
+            global.debugLog(`📝 createPost: id=${post._id}, groupId=${req.body.groupId || 'none'}`);
+        }
+
+        // Trigger notifications
+        if (!req.body.groupId) {
+            const author = await User.findById(req.user._id).populate('followers', '_id');
+            const followerIds = author.followers.map(f => f._id);
+            
+            if (followerIds.length > 0) {
+                const notifications = followerIds.map(fid => ({
+                    recipient: fid,
+                    sender: req.user.id,
+                    category: 'social',
+                    type: 'new_post_following',
+                    relatedId: post._id,
+                    relatedType: 'Post',
+                    message: `${req.user.name} shared a new post`
+                }));
+                const Notification = require('../models/Notification');
+                await Notification.insertMany(notifications).then(async (docs) => {
+                    const { getIO } = require('../utils/socketManager');
+                    let io;
+                    try { io = getIO(); } catch (e) {}
+                    
+                    if (io) {
+                        for (const doc of docs) {
+                            const populatedNotification = await Notification.findById(doc._id)
+                                .populate('sender', 'name avatar userId');
+                            io.to(doc.recipient.toString()).emit('new_notification', populatedNotification);
+                        }
+                    }
+                });
+            }
+        } else {
+            // Notifications for all group members
+            const group = await Group.findById(req.body.groupId);
+            if (group) {
+                const recipients = new Set();
+                
+                // Add creator
+                if (group.creator && group.creator.toString() !== req.user.id) recipients.add(group.creator.toString());
+                
+                // Add admins
+                if (group.admins && group.admins.length > 0) {
+                    group.admins.forEach(a => {
+                        if (a && a.toString() !== req.user.id) recipients.add(a.toString());
+                    });
+                }
+                
+                // Add members
+                if (group.members && group.members.length > 0) {
+                    group.members.forEach(m => {
+                        if (m && m.user && m.user.toString() !== req.user.id) {
+                            recipients.add(m.user.toString());
+                        }
+                    });
+                }
+
+                if (recipients.size > 0) {
+                    const notifications = Array.from(recipients).map(rid => ({
+                        recipient: rid,
+                        sender: req.user.id,
+                        category: 'groups',
+                        type: 'group_post',
+                        relatedId: post._id,
+                        relatedType: 'Post',
+                        groupId: group.groupId,
+                        message: `${req.user.name} posted in ${group.name}`
+                    }));
+                    const Notification = require('../models/Notification');
+                    if (global.debugLog) global.debugLog(`📢 Creating ${notifications.length} group post notifications`);
+                    await Notification.insertMany(notifications).then(async (docs) => {
+                        if (global.debugLog) global.debugLog(`✅ Saved ${docs.length} notifications to DB`);
+                        const { getIO } = require('../utils/socketManager');
+                        let io;
+                        try { io = getIO(); } catch (e) {}
+                        
+                        if (io) {
+                            for (const doc of docs) {
+                                const populatedNotification = await Notification.findById(doc._id)
+                                    .populate('sender', 'name avatar userId');
+                                if (global.debugLog) global.debugLog(`🔌 Socket emitting to ${doc.recipient}`);
+                                io.to(doc.recipient.toString()).emit('new_notification', populatedNotification);
+                            }
+                        }
+                    }).catch(err => {
+                        if (global.debugLog) global.debugLog(`❌ insertMany error: ${err.message}`);
+                    });
+                }
+            }
+        }
+
         const populatedPost = await Post.findById(post._id).populate('author', 'name avatar role userId isOnline');
 
         res.status(201).json({
@@ -342,6 +436,7 @@ exports.deletePost = async (req, res, next) => {
 // @access  Private
 exports.likePost = async (req, res, next) => {
     try {
+        console.log(`👍 likePost called for post: ${req.params.id} by user: ${req.user.id}`);
         const post = await Post.findById(req.params.id);
 
         if (!post) {
@@ -360,6 +455,87 @@ exports.likePost = async (req, res, next) => {
         }
 
         await post.save();
+
+        // Notification logic
+        if (!alreadyLiked) {
+            if (post.groupId) {
+                if (global.debugLog) global.debugLog(`🔍 Finding group for post: ${post._id}`);
+                const group = await Group.findById(post.groupId);
+                if (group) {
+                    if (global.debugLog) global.debugLog(`🏢 Group found: ${group.name} (${group.groupId}) - Notifying all members`);
+                    
+                    const recipients = new Set();
+                    
+                    // Add creator
+                    if (group.creator && group.creator.toString() !== req.user.id) recipients.add(group.creator.toString());
+                    
+                    // Add admins
+                    if (group.admins && group.admins.length > 0) {
+                        group.admins.forEach(a => {
+                            if (a && a.toString() !== req.user.id) recipients.add(a.toString());
+                        });
+                    }
+                    
+                    // Add members
+                    if (group.members && group.members.length > 0) {
+                        group.members.forEach(m => {
+                            if (m && m.user && m.user.toString() !== req.user.id) {
+                                recipients.add(m.user.toString());
+                            }
+                        });
+                    }
+
+                    // Add author if not listed and not the liker
+                    if (post.author && post.author.toString() !== req.user.id) recipients.add(post.author.toString());
+
+                    if (recipients.size > 0) {
+                        const notifications = Array.from(recipients).map(rid => ({
+                            recipient: rid,
+                            sender: req.user.id,
+                            category: 'groups',
+                            type: 'group_like',
+                            relatedId: post._id,
+                            relatedType: 'Post',
+                            groupId: group.groupId,
+                            message: rid === post.author.toString() 
+                                ? `${req.user.name} liked your post` 
+                                : `${req.user.name} liked a post in ${group.name}`
+                        }));
+
+                        const NotificationModel = require('../models/Notification');
+                        if (global.debugLog) global.debugLog(`📢 Creating ${notifications.length} notifications for group like`);
+                        
+                        await NotificationModel.insertMany(notifications).then(async (docs) => {
+                            if (global.debugLog) global.debugLog(`✅ Saved ${docs.length} notifications to DB`);
+                            const { getIO } = require('../utils/socketManager');
+                            let io;
+                            try { io = getIO(); } catch (e) {}
+                            
+                            if (io) {
+                                for (const doc of docs) {
+                                    const populatedNotification = await NotificationModel.findById(doc._id)
+                                        .populate('sender', 'name avatar userId');
+                                    io.to(doc.recipient.toString()).emit('new_notification', populatedNotification);
+                                }
+                            }
+                        });
+                    }
+                } else {
+                    if (global.debugLog) global.debugLog(`⚠️ Group not found for ID: ${post.groupId}`);
+                }
+            } else if (post.author.toString() !== req.user.id) {
+                // Regular post notification
+                await createNotification({
+                    recipient: post.author,
+                    sender: req.user.id,
+                    category: 'social',
+                    type: 'like_post',
+                    relatedId: post._id,
+                    relatedType: 'Post',
+                    message: `${req.user.name} liked your post`
+                });
+            }
+        }
 
         res.status(200).json({
             success: true,
@@ -411,6 +587,85 @@ exports.addComment = async (req, res, next) => {
         // Add comment ID to post
         post.comments.unshift(comment._id);
         await post.save();
+
+        // Notification logic
+        if (post.groupId) {
+            if (global.debugLog) global.debugLog(`🔍 Finding group for comment on post: ${post._id}`);
+            const group = await Group.findById(post.groupId);
+            if (group) {
+                if (global.debugLog) global.debugLog(`🏢 Group found: ${group.name} (${group.groupId}) - Notifying all members`);
+                
+                const recipients = new Set();
+                
+                // Add creator
+                if (group.creator && group.creator.toString() !== req.user.id) recipients.add(group.creator.toString());
+                
+                // Add admins
+                if (group.admins && group.admins.length > 0) {
+                    group.admins.forEach(a => {
+                        if (a && a.toString() !== req.user.id) recipients.add(a.toString());
+                    });
+                }
+                
+                // Add members
+                if (group.members && group.members.length > 0) {
+                    group.members.forEach(m => {
+                        if (m && m.user && m.user.toString() !== req.user.id) {
+                            recipients.add(m.user.toString());
+                        }
+                    });
+                }
+
+                // Add author if not listed and not the commentator
+                if (post.author && post.author.toString() !== req.user.id) recipients.add(post.author.toString());
+
+                if (recipients.size > 0) {
+                    const notifications = Array.from(recipients).map(rid => ({
+                        recipient: rid,
+                        sender: req.user.id,
+                        category: 'groups',
+                        type: 'group_comment',
+                        relatedId: post._id,
+                        relatedType: 'Post',
+                        groupId: group.groupId,
+                        message: rid === post.author.toString() 
+                            ? `${req.user.name} commented on your post` 
+                            : `${req.user.name} commented in ${group.name}`
+                    }));
+
+                    const NotificationModel = require('../models/Notification');
+                    if (global.debugLog) global.debugLog(`📢 Creating ${notifications.length} notifications for group comment`);
+                    
+                    await NotificationModel.insertMany(notifications).then(async (docs) => {
+                        if (global.debugLog) global.debugLog(`✅ Saved ${docs.length} notifications to DB`);
+                        const { getIO } = require('../utils/socketManager');
+                        let io;
+                        try { io = getIO(); } catch (e) {}
+                        
+                        if (io) {
+                            for (const doc of docs) {
+                                const populatedNotification = await NotificationModel.findById(doc._id)
+                                    .populate('sender', 'name avatar userId');
+                                io.to(doc.recipient.toString()).emit('new_notification', populatedNotification);
+                            }
+                        }
+                    });
+                }
+            } else {
+                if (global.debugLog) global.debugLog(`⚠️ Group not found for ID: ${post.groupId}`);
+            }
+        } else if (post.author.toString() !== req.user.id) {
+            // Regular post notification
+            await createNotification({
+                recipient: post.author,
+                sender: req.user.id,
+                category: 'social',
+                type: 'comment_post',
+                relatedId: post._id,
+                relatedType: 'Post',
+                message: `${req.user.name} commented on your post`
+            });
+        }
 
         // Get the full comments list with population to return to frontend
         const updatedPost = await Post.findById(req.params.id).populate({
@@ -608,6 +863,65 @@ exports.sharePost = async (req, res, next) => {
         });
     } catch (err) {
         console.error('Share Post Error:', err);
+        res.status(500).json({ success: false, error: 'Server Error' });
+    }
+};
+
+// @desc    Save/Unsave post
+// @route   PUT /api/posts/:id/save
+// @access  Private
+exports.toggleSavePost = async (req, res, next) => {
+    try {
+        const user = await User.findById(req.user.id);
+        const post = await Post.findById(req.params.id);
+
+        if (!post) {
+            return res.status(404).json({ success: false, error: 'Post not found' });
+        }
+
+        const alreadySaved = user.savedPosts.includes(req.params.id);
+
+        if (alreadySaved) {
+            // Unsave
+            user.savedPosts = user.savedPosts.filter(id => id.toString() !== req.params.id);
+        } else {
+            // Save
+            user.savedPosts.push(req.params.id);
+        }
+
+        await user.save();
+
+        res.status(200).json({
+            success: true,
+            message: alreadySaved ? 'Post unsaved' : 'Post saved',
+            isSaved: !alreadySaved
+        });
+    } catch (err) {
+        console.error('Toggle Save Post Error:', err);
+        res.status(500).json({ success: false, error: 'Server Error' });
+    }
+};
+
+// @desc    Get all saved posts for current user
+// @route   GET /api/posts/saved
+// @access  Private
+exports.getSavedPosts = async (req, res, next) => {
+    try {
+        const user = await User.findById(req.user.id).populate({
+            path: 'savedPosts',
+            populate: [
+                { path: 'author', select: 'name avatar role userId headline isOnline' },
+                { path: 'groupId', select: 'name logo' }
+            ]
+        });
+
+        res.status(200).json({
+            success: true,
+            count: user.savedPosts.length,
+            data: user.savedPosts
+        });
+    } catch (err) {
+        console.error('Get Saved Posts Error:', err);
         res.status(500).json({ success: false, error: 'Server Error' });
     }
 };

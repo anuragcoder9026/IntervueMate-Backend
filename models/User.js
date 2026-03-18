@@ -62,6 +62,30 @@ const userSchema = new mongoose.Schema({
         type: String,
         default: ''
     },
+    about: {
+        type: String,
+        default: ''
+    },
+    skills: {
+        type: [String],
+        default: []
+    },
+    experience: [
+        {
+            title: { type: String, required: true },
+            company: { type: String, required: true },
+            location: { type: String },
+            jobType: {
+                type: String,
+                enum: ['Full-time', 'Part-time', 'Self-employed', 'Freelance', 'Internship', 'Trainee', 'Contract']
+            },
+            startDate: { type: Date, required: true },
+            endDate: { type: Date },
+            isCurrent: { type: Boolean, default: false },
+            description: { type: String },
+            companyLogo: { type: String }
+        }
+    ],
     role: {
         type: String,
         enum: ['student', 'professional', 'user'],
@@ -117,6 +141,10 @@ const userSchema = new mongoose.Schema({
         type: Boolean,
         default: false
     },
+    profileViews: {
+        type: Number,
+        default: 0
+    },
     blockedUsers: [
         {
             type: mongoose.Schema.Types.ObjectId,
@@ -151,6 +179,24 @@ const userSchema = new mongoose.Schema({
                 type: Date,
                 default: Date.now
             }
+        }
+    ],
+    achievements: [
+        {
+            title: { type: String, required: true },
+            description: { type: String },
+            badge: { type: String, default: 'trophy' }, // trophy, star, target, medal, etc.
+            date: { type: Date, default: Date.now }
+        }
+    ],
+    aiSnapshot: {
+        type: Object,
+        default: null
+    },
+    savedPosts: [
+        {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: 'Post'
         }
     ]
 }, {

@@ -23,6 +23,7 @@ const interview = require('./routes/interviewRoutes');
 const messages = require('./routes/messageRoutes');
 const resources = require('./routes/resourceRoutes');
 const quizzes = require('./routes/quizRoutes');
+const notifications = require('./routes/notificationRoutes');
 const events = require('./routes/eventRoutes');
 
 // Connect to database
@@ -50,12 +51,8 @@ const CORS_ORIGINS = [
     'http://localhost:5174'
 ].filter(Boolean);
 // Socket.IO setup
-const io = new Server(server, {
-    cors: {
-        origin: CORS_ORIGINS,
-        credentials: true
-    }
-});
+const socketManager = require('./utils/socketManager');
+const io = socketManager.init(server);
 
 // Make io accessible in controllers
 app.set('io', io);
@@ -77,6 +74,21 @@ app.use(cors({
     origin: CORS_ORIGINS,
     credentials: true
 }));
+
+// Debug logging to file
+const fs = require('fs');
+const path = require('path');
+const debugLog = (msg) => {
+    const timestamp = new Date().toISOString();
+    fs.appendFileSync(path.join(__dirname, 'antigravity_debug.log'), `[${timestamp}] ${msg}\n`);
+};
+global.debugLog = debugLog;
+debugLog('🚀 Server logging initialized');
+
+app.use((req, res, next) => {
+    debugLog(`${req.method} ${req.url}`);
+    next();
+});
 
 // Sessions for passport
 app.use(session({
@@ -103,6 +115,7 @@ app.use('/api/interview', interview);
 app.use('/api/messages', messages);
 app.use('/api/resources', resources);
 app.use('/api/quizzes', quizzes);
+app.use('/api/notifications', notifications);
 app.use('/api/events', events);
 
 // Error handler (basic)

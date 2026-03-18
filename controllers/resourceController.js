@@ -1,6 +1,7 @@
 const Resource = require('../models/Resource');
 const Group = require('../models/Group');
 const supabase = require('../config/supabase');
+const { createNotification } = require('./notificationController');
 const { GoogleGenerativeAI } = require('@google/generative-ai');
 
 // Initialize Google AI
@@ -226,6 +227,20 @@ exports.uploadFile = async (req, res) => {
         if (parent) {
             await Resource.findByIdAndUpdate(parent, {
                 $push: { children: resource._id }
+            });
+        }
+
+        // Notify group creator (if not the uploader)
+        if (groupData.creator.toString() !== req.user.id) {
+            await createNotification({
+                recipient: groupData.creator,
+                sender: req.user.id,
+                category: 'groups',
+                type: 'group_resource',
+                relatedId: resource._id,
+                relatedType: 'Resource',
+                groupId: groupData.groupId,
+                message: `${req.user.name} uploaded a new resource to ${groupData.name}`
             });
         }
 

@@ -1,0 +1,976 @@
+[2026-03-17T17:08:12.662Z] 🚀 Server logging initialized
+[2026-03-17T17:08:19.122Z] 🚀 Server logging initialized
+[2026-03-17T17:08:27.171Z] 🚀 Server logging initialized
+[2026-03-17T17:09:39.518Z] 🚀 Server logging initialized
+[2026-03-17T17:11:31.556Z] 🚀 Server logging initialized
+[2026-03-17T17:11:40.717Z] 🚀 Server logging initialized
+[2026-03-17T17:11:51.852Z] 🚀 Server logging initialized
+[2026-03-17T17:12:08.769Z] GET /api/health
+[2026-03-17T17:13:19.922Z] 🚀 Server logging initialized
+[2026-03-17T17:13:28.732Z] GET /api/auth/me
+[2026-03-17T17:13:29.176Z] GET /api/users/profile/groups
+[2026-03-17T17:13:29.187Z] GET /api/notifications
+[2026-03-17T17:13:29.337Z] GET /api/notifications
+[2026-03-17T17:13:35.835Z] GET /api/posts/69a39dd81d2e34a323b55d26/comments
+[2026-03-17T17:13:38.148Z] PUT /api/posts/69a39dd81d2e34a323b55d26/like
+[2026-03-17T17:13:38.276Z] 🔍 Finding group for post: 69a39dd81d2e34a323b55d26
+[2026-03-17T17:13:38.312Z] 🏢 Group found: Open source (C5VTHP)
+[2026-03-17T17:13:38.315Z] 🔔 Creating notification: recipient=69a24d2ebc8e7bd08d34b2bc, type=group_like
+[2026-03-17T17:13:38.448Z] 🔌 Emitting notification to room: 69a24d2ebc8e7bd08d34b2bc
+[2026-03-17T17:13:43.022Z] POST /api/posts/69a39dd81d2e34a323b55d26/comment
+[2026-03-17T17:13:43.176Z] 🔍 Finding group for comment on post: 69a39dd81d2e34a323b55d26
+[2026-03-17T17:13:43.213Z] 🏢 Group found: Open source (C5VTHP)
+[2026-03-17T17:13:43.213Z] 🔔 Creating notification: recipient=69a24d2ebc8e7bd08d34b2bc, type=group_comment
+[2026-03-17T17:13:43.318Z] 🔌 Emitting notification to room: 69a24d2ebc8e7bd08d34b2bc
+[2026-03-17T17:13:48.370Z] GET /api/auth/me
+[2026-03-17T17:13:48.735Z] GET /api/users/profile/groups
+[2026-03-17T17:13:48.746Z] GET /api/notifications
+[2026-03-17T17:13:48.876Z] GET /api/notifications
+[2026-03-17T17:13:51.342Z] GET /api/notifications?category=social
+[2026-03-17T17:13:52.822Z] GET /api/notifications
+[2026-03-17T17:13:57.771Z] GET /api/groups/open-source-C5VTHP
+[2026-03-17T17:13:57.783Z] GET /api/groups/open-source-C5VTHP/posts
+[2026-03-17T17:13:57.785Z] GET /api/groups/open-source-C5VTHP/members
+[2026-03-17T17:14:38.521Z] GET /api/notifications
+[2026-03-17T17:14:38.659Z] GET /api/notifications
+[2026-03-17T17:14:42.668Z] GET /api/auth/me
+[2026-03-17T17:14:43.106Z] GET /api/users/profile/groups
+[2026-03-17T17:14:43.115Z] GET /api/notifications
+[2026-03-17T17:14:43.258Z] GET /api/notifications
+[2026-03-17T17:26:41.705Z] 🚀 Server logging initialized
+[2026-03-17T17:26:57.835Z] GET /api/groups/open-source-C5VTHP
+[2026-03-17T17:26:57.852Z] GET /api/groups/open-source-C5VTHP/posts
+[2026-03-17T17:26:57.856Z] GET /api/groups/open-source-C5VTHP/members
+[2026-03-17T17:27:01.965Z] GET /api/groups/open-source-C5VTHP
+[2026-03-17T17:27:01.972Z] GET /api/groups/open-source-C5VTHP/members
+[2026-03-17T17:27:04.628Z] GET /api/users/handle/RoQaBM
+[2026-03-17T17:27:39.736Z] GET /api/auth/me
+[2026-03-17T17:27:44.196Z] GET /api/auth/google
+[2026-03-17T17:27:44.776Z] GET /api/auth/google/callback?iss=https%3A%2F%2Faccounts.google.com&code=4%2F0AfrIepCMJ_yVV_sUwu6hqfWIzjh0bmpMRAhOzJq27SCpPrJSyle6yMqhjLm_CappedTS1g&scope=email+profile+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fuserinfo.email+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fuserinfo.profile+openid&authuser=0&prompt=none
+[2026-03-17T17:27:47.015Z] GET /api/auth/me
+[2026-03-17T17:27:47.634Z] GET /api/auth/me
+[2026-03-17T17:27:47.983Z] GET /api/auth/me
+[2026-03-17T17:27:48.203Z] GET /api/users/profile/groups
+[2026-03-17T17:27:48.209Z] GET /api/users/profile/activity
+[2026-03-17T17:27:54.201Z] GET /api/notifications
+[2026-03-17T17:27:54.360Z] GET /api/notifications
+[2026-03-17T17:27:59.943Z] GET /api/notifications?category=social
+[2026-03-17T17:28:01.554Z] GET /api/notifications?category=groups
+[2026-03-17T17:28:02.945Z] GET /api/notifications
+[2026-03-17T17:28:04.610Z] GET /api/notifications?category=groups
+[2026-03-17T17:28:37.091Z] GET /api/auth/me
+[2026-03-17T17:28:37.297Z] GET /api/users/profile/groups
+[2026-03-17T17:28:37.304Z] GET /api/notifications
+[2026-03-17T17:28:37.487Z] GET /api/notifications
+[2026-03-17T17:28:46.363Z] GET /api/notifications?category=social
+[2026-03-17T17:28:47.680Z] GET /api/notifications
+[2026-03-17T17:28:48.952Z] GET /api/notifications?category=social
+[2026-03-17T17:28:50.437Z] GET /api/notifications
+[2026-03-17T17:28:52.223Z] GET /api/notifications?category=social
+[2026-03-17T17:28:54.095Z] GET /api/notifications?category=groups
+[2026-03-17T17:28:58.561Z] GET /api/notifications
+[2026-03-17T17:29:23.890Z] 🚀 Server logging initialized
+[2026-03-17T17:31:48.965Z] GET /api/notifications?category=groups
+[2026-03-17T17:31:50.950Z] PUT /api/notifications/69b98bc7e167244ef84cf038/read
+[2026-03-17T17:31:53.416Z] PUT /api/notifications/69b98bc2e167244ef84cf01c/read
+[2026-03-17T17:31:54.626Z] PUT /api/notifications/69b98108ae605882397de226/read
+[2026-03-17T17:32:06.955Z] 🚀 Server logging initialized
+[2026-03-17T17:32:27.205Z] 🚀 Server logging initialized
+[2026-03-17T17:32:59.130Z] POST /api/posts/69a39dd81d2e34a323b55d26/comment
+[2026-03-17T17:32:59.351Z] 🔍 Finding group for comment on post: 69a39dd81d2e34a323b55d26
+[2026-03-17T17:32:59.391Z] 🏢 Group found: Open source (C5VTHP) - Notifying all members
+[2026-03-17T17:33:37.416Z] 🚀 Server logging initialized
+[2026-03-17T17:34:53.363Z] 🚀 Server logging initialized
+[2026-03-17T17:35:14.166Z] 🚀 Server logging initialized
+[2026-03-17T17:36:15.112Z] GET /api/auth/me
+[2026-03-17T17:36:15.293Z] GET /api/groups/open-source-C5VTHP
+[2026-03-17T17:36:15.302Z] GET /api/groups/open-source-C5VTHP/posts
+[2026-03-17T17:36:15.306Z] GET /api/groups/open-source-C5VTHP/members
+[2026-03-17T17:36:15.483Z] GET /api/users/profile/groups
+[2026-03-17T17:36:15.624Z] GET /api/users/profile/groups
+[2026-03-17T17:36:18.225Z] GET /api/posts/69a39dd81d2e34a323b55d26/comments
+[2026-03-17T17:36:23.805Z] GET /api/groups/open-source-C5VTHP
+[2026-03-17T17:36:23.817Z] GET /api/groups/open-source-C5VTHP/posts
+[2026-03-17T17:36:23.822Z] GET /api/groups/open-source-C5VTHP/members
+[2026-03-17T17:36:28.409Z] GET /api/auth/me
+[2026-03-17T17:36:28.776Z] GET /api/groups/open-source-C5VTHP
+[2026-03-17T17:36:28.784Z] GET /api/groups/open-source-C5VTHP/posts
+[2026-03-17T17:36:28.785Z] GET /api/groups/open-source-C5VTHP/members
+[2026-03-17T17:36:29.298Z] GET /api/users/profile/groups
+[2026-03-17T17:36:29.995Z] GET /api/users/profile/groups
+[2026-03-17T17:36:32.818Z] GET /api/posts/69a39dd81d2e34a323b55d26/comments
+[2026-03-17T17:36:38.020Z] POST /api/posts/69a39dd81d2e34a323b55d26/comment
+[2026-03-17T17:36:38.191Z] 🔍 Finding group for comment on post: 69a39dd81d2e34a323b55d26
+[2026-03-17T17:36:38.225Z] 🏢 Group found: Open source (C5VTHP) - Notifying all members
+[2026-03-17T17:36:38.227Z] 📢 Creating 5 notifications for group comment
+[2026-03-17T17:36:38.276Z] ✅ Saved 5 notifications to DB
+[2026-03-17T17:36:46.298Z] GET /api/notifications
+[2026-03-17T17:36:46.434Z] GET /api/notifications
+[2026-03-17T17:36:48.699Z] GET /api/notifications?category=groups
+[2026-03-17T17:36:53.536Z] GET /api/notifications
+[2026-03-17T17:36:53.702Z] GET /api/notifications
+[2026-03-17T17:36:55.596Z] GET /api/notifications?category=groups
+[2026-03-17T17:36:57.208Z] GET /api/notifications
+[2026-03-17T17:36:59.972Z] GET /api/auth/me
+[2026-03-17T17:37:00.387Z] GET /api/users/profile/groups
+[2026-03-17T17:37:00.395Z] GET /api/notifications
+[2026-03-17T17:37:00.618Z] GET /api/notifications
+[2026-03-17T17:37:13.922Z] GET /api/auth/me
+[2026-03-17T17:37:14.134Z] GET /api/users/profile/groups
+[2026-03-17T17:37:14.143Z] GET /api/notifications
+[2026-03-17T17:37:14.267Z] GET /api/notifications
+[2026-03-17T17:37:23.973Z] GET /api/groups/open-source-C5VTHP
+[2026-03-17T17:37:23.981Z] GET /api/groups/open-source-C5VTHP/posts
+[2026-03-17T17:37:23.983Z] GET /api/groups/open-source-C5VTHP/members
+[2026-03-17T17:37:28.648Z] PUT /api/posts/69a39dd81d2e34a323b55d26/like
+[2026-03-17T17:37:29.748Z] PUT /api/posts/69a39dd81d2e34a323b55d26/like
+[2026-03-17T17:37:29.865Z] 🔍 Finding group for post: 69a39dd81d2e34a323b55d26
+[2026-03-17T17:37:29.898Z] 🏢 Group found: Open source (C5VTHP) - Notifying all members
+[2026-03-17T17:37:29.899Z] 📢 Creating 5 notifications for group like
+[2026-03-17T17:37:29.942Z] ✅ Saved 5 notifications to DB
+[2026-03-17T17:37:42.416Z] PUT /api/notifications/69b991594d8e6ae2534a0b3b/read
+[2026-03-17T17:37:46.527Z] GET /api/auth/me
+[2026-03-17T17:37:46.678Z] GET /api/users/profile/groups
+[2026-03-17T17:37:46.689Z] GET /api/notifications
+[2026-03-17T17:37:46.828Z] GET /api/notifications
+[2026-03-17T17:37:54.350Z] GET /api/notifications?category=social
+[2026-03-17T17:37:55.894Z] GET /api/notifications?category=groups
+[2026-03-17T17:37:59.579Z] GET /api/notifications
+[2026-03-17T17:38:18.812Z] PUT /api/notifications/read-all
+[2026-03-17T17:38:21.191Z] GET /api/notifications?category=social
+[2026-03-17T17:38:23.362Z] GET /api/notifications?category=events
+[2026-03-17T17:38:36.094Z] GET /api/events
+[2026-03-17T17:38:36.293Z] GET /api/events
+[2026-03-17T17:38:36.446Z] GET /api/events
+[2026-03-17T17:38:38.259Z] GET /api/users/profile/groups
+[2026-03-17T17:39:15.311Z] POST /api/events
+[2026-03-17T17:39:15.697Z] GET /api/events
+[2026-03-17T17:39:21.656Z] GET /api/auth/me
+[2026-03-17T17:39:21.860Z] GET /api/users/profile/groups
+[2026-03-17T17:39:21.872Z] GET /api/notifications
+[2026-03-17T17:39:22.053Z] GET /api/notifications
+[2026-03-17T17:39:23.963Z] GET /api/notifications?category=events
+[2026-03-17T17:39:29.380Z] GET /api/notifications
+[2026-03-17T17:39:31.563Z] GET /api/notifications?category=events
+[2026-03-17T17:39:44.776Z] GET /api/users/profile/groups
+[2026-03-17T17:40:15.033Z] POST /api/events
+[2026-03-17T17:40:15.215Z] GET /api/events
+[2026-03-17T17:40:27.298Z] GET /api/auth/me
+[2026-03-17T17:40:27.462Z] GET /api/users/profile/groups
+[2026-03-17T17:40:27.475Z] GET /api/notifications
+[2026-03-17T17:40:27.619Z] GET /api/notifications
+[2026-03-17T17:40:32.493Z] GET /api/notifications?category=events
+[2026-03-17T17:40:35.498Z] GET /api/notifications?category=groups
+[2026-03-17T17:40:37.000Z] GET /api/notifications?category=events
+[2026-03-17T17:40:38.874Z] GET /api/auth/me
+[2026-03-17T17:40:39.040Z] GET /api/users/profile/groups
+[2026-03-17T17:40:39.051Z] GET /api/notifications
+[2026-03-17T17:40:39.209Z] GET /api/notifications
+[2026-03-17T17:40:47.808Z] GET /api/auth/me
+[2026-03-17T17:40:48.170Z] GET /api/users/profile/groups
+[2026-03-17T17:40:48.177Z] GET /api/events
+[2026-03-17T17:40:48.338Z] GET /api/events
+[2026-03-17T17:40:48.574Z] GET /api/events
+[2026-03-17T17:40:57.394Z] GET /api/auth/me
+[2026-03-17T17:40:57.538Z] GET /api/users/profile/groups
+[2026-03-17T17:40:57.548Z] GET /api/notifications
+[2026-03-17T17:40:57.693Z] GET /api/notifications
+[2026-03-17T17:41:01.224Z] GET /api/notifications?category=events
+[2026-03-17T17:41:03.454Z] GET /api/notifications
+[2026-03-17T17:41:08.190Z] GET /api/notifications?category=groups
+[2026-03-17T17:41:16.137Z] GET /api/groups/open-source-C5VTHP
+[2026-03-17T17:41:16.145Z] GET /api/groups/open-source-C5VTHP/posts
+[2026-03-17T17:41:16.147Z] GET /api/groups/open-source-C5VTHP/members
+[2026-03-17T17:41:54.427Z] POST /api/posts
+[2026-03-17T17:42:14.598Z] 📝 createPost: id=69b992764d8e6ae2534a0e9f, groupId=69a29acfa5dcd715a49bd84f
+[2026-03-17T17:42:14.640Z] 📢 Creating 5 group post notifications
+[2026-03-17T17:42:14.692Z] ✅ Saved 5 notifications to DB
+[2026-03-17T17:42:14.762Z] 🔌 Socket emitting to 69a24d2ebc8e7bd08d34b2bc
+[2026-03-17T17:42:14.826Z] 🔌 Socket emitting to 69a24d65bc8e7bd08d34b2ca
+[2026-03-17T17:42:14.890Z] 🔌 Socket emitting to 69a3868a4f758270f63ab93f
+[2026-03-17T17:42:14.957Z] 🔌 Socket emitting to 69a24ad823d0f27b35c0a407
+[2026-03-17T17:42:15.057Z] 🔌 Socket emitting to 69a354f470750278fdbaf425
+[2026-03-17T17:42:20.505Z] GET /api/auth/me
+[2026-03-17T17:42:20.666Z] GET /api/groups/open-source-C5VTHP
+[2026-03-17T17:42:20.676Z] GET /api/groups/open-source-C5VTHP/posts
+[2026-03-17T17:42:20.678Z] GET /api/groups/open-source-C5VTHP/members
+[2026-03-17T17:42:21.036Z] GET /api/users/profile/groups
+[2026-03-17T17:42:21.149Z] GET /api/users/profile/groups
+[2026-03-17T17:43:39.912Z] 🚀 Server logging initialized
+[2026-03-17T17:43:58.154Z] 🚀 Server logging initialized
+[2026-03-17T17:48:27.090Z] GET /api/events
+[2026-03-17T17:48:27.311Z] GET /api/events
+[2026-03-17T17:48:27.524Z] GET /api/events
+[2026-03-17T17:48:32.323Z] GET /api/users/profile/groups
+[2026-03-17T17:49:14.322Z] POST /api/events
+[2026-03-17T17:49:14.703Z] GET /api/events
+[2026-03-17T17:49:21.000Z] GET /api/auth/me
+[2026-03-17T17:49:21.193Z] GET /api/users/profile/groups
+[2026-03-17T17:49:21.203Z] GET /api/notifications
+[2026-03-17T17:49:21.369Z] GET /api/notifications
+[2026-03-17T17:49:22.947Z] GET /api/notifications?category=events
+[2026-03-17T17:49:30.274Z] GET /api/groups/web-development-prep-0XA0RD
+[2026-03-17T17:49:30.285Z] GET /api/groups/web-development-prep-0XA0RD/posts
+[2026-03-17T17:49:30.287Z] GET /api/groups/web-development-prep-0XA0RD/members
+[2026-03-17T17:49:33.175Z] GET /api/groups/open-source-C5VTHP
+[2026-03-17T17:49:33.181Z] GET /api/groups/open-source-C5VTHP/posts
+[2026-03-17T17:49:33.182Z] GET /api/groups/open-source-C5VTHP/members
+[2026-03-17T17:49:40.946Z] GET /api/notifications
+[2026-03-17T17:49:41.068Z] GET /api/notifications
+[2026-03-17T17:49:44.625Z] GET /api/notifications?category=events
+[2026-03-17T17:49:47.521Z] GET /api/auth/me
+[2026-03-17T17:49:47.679Z] GET /api/users/profile/groups
+[2026-03-17T17:49:47.692Z] GET /api/notifications
+[2026-03-17T17:49:47.837Z] GET /api/notifications
+[2026-03-17T17:51:42.552Z] 🚀 Server logging initialized
+[2026-03-17T17:53:20.851Z] GET /api/auth/me
+[2026-03-17T17:53:22.666Z] GET /api/users/profile/groups
+[2026-03-17T17:53:22.689Z] GET /api/notifications
+[2026-03-17T17:53:22.982Z] GET /api/notifications
+[2026-03-17T17:53:25.704Z] GET /api/auth/me
+[2026-03-17T17:53:26.891Z] GET /api/users/profile/groups
+[2026-03-17T17:53:26.908Z] GET /api/events
+[2026-03-17T17:53:26.974Z] GET /api/auth/me
+[2026-03-17T17:53:27.168Z] GET /api/events
+[2026-03-17T17:53:27.325Z] GET /api/users/profile/groups
+[2026-03-17T17:53:27.335Z] GET /api/notifications
+[2026-03-17T17:53:27.459Z] GET /api/events
+[2026-03-17T17:53:27.487Z] GET /api/notifications
+[2026-03-17T17:58:59.939Z] 🚀 Server logging initialized
+[2026-03-17T17:59:15.074Z] 🚀 Server logging initialized
+[2026-03-17T17:59:22.628Z] 🚀 Server logging initialized
+[2026-03-17T17:59:50.790Z] 🚀 Server logging initialized
+[2026-03-17T18:02:27.946Z] GET /api/auth/me
+[2026-03-17T18:02:28.583Z] GET /api/users/profile/groups
+[2026-03-17T18:02:28.597Z] GET /api/notifications
+[2026-03-17T18:02:28.786Z] GET /api/notifications
+[2026-03-17T18:02:30.400Z] GET /api/notifications?category=events
+[2026-03-17T18:02:31.960Z] GET /api/notifications
+[2026-03-17T18:04:38.378Z] 🚀 Server logging initialized
+[2026-03-17T18:04:53.334Z] 🚀 Server logging initialized
+[2026-03-17T18:06:00.455Z] GET /api/auth/me
+[2026-03-17T18:06:00.739Z] GET /api/users/profile/groups
+[2026-03-17T18:06:00.751Z] GET /api/notifications
+[2026-03-17T18:06:00.887Z] GET /api/notifications
+[2026-03-17T18:06:02.700Z] GET /api/notifications?category=events
+[2026-03-17T18:06:13.296Z] GET /api/events
+[2026-03-17T18:06:13.508Z] GET /api/events
+[2026-03-17T18:06:13.677Z] GET /api/events
+[2026-03-17T18:06:16.901Z] GET /api/users/profile/groups
+[2026-03-17T18:06:52.528Z] POST /api/events
+[2026-03-17T18:06:52.585Z] 🔍 createEvent: Group visibility detected for groupId=69a29acfa5dcd715a49bd84f
+[2026-03-17T18:06:52.623Z] 🏢 createEvent: Resolved group Open source (C5VTHP)
+[2026-03-17T18:06:52.754Z] 📢 Notifying 5 members about new group event creation
+[2026-03-17T18:06:58.579Z] POST /api/events
+[2026-03-17T18:06:58.628Z] 🔍 createEvent: Group visibility detected for groupId=69a29acfa5dcd715a49bd84f
+[2026-03-17T18:06:58.706Z] 🏢 createEvent: Resolved group Open source (C5VTHP)
+[2026-03-17T18:06:58.847Z] 📢 Notifying 5 members about new group event creation
+[2026-03-17T18:07:06.979Z] POST /api/events
+[2026-03-17T18:07:07.022Z] 🔍 createEvent: Group visibility detected for groupId=69a29acfa5dcd715a49bd84f
+[2026-03-17T18:07:07.066Z] 🏢 createEvent: Resolved group Open source (C5VTHP)
+[2026-03-17T18:07:07.148Z] 📢 Notifying 5 members about new group event creation
+[2026-03-17T18:07:32.657Z] POST /api/events
+[2026-03-17T18:07:32.700Z] 🔍 createEvent: Group visibility detected for groupId=69a29acfa5dcd715a49bd84f
+[2026-03-17T18:07:32.738Z] 🏢 createEvent: Resolved group Open source (C5VTHP)
+[2026-03-17T18:07:32.824Z] 📢 Notifying 5 members about new group event creation
+[2026-03-17T18:07:37.617Z] POST /api/events
+[2026-03-17T18:07:37.666Z] 🔍 createEvent: Group visibility detected for groupId=69a29acfa5dcd715a49bd84f
+[2026-03-17T18:07:37.704Z] 🏢 createEvent: Resolved group Open source (C5VTHP)
+[2026-03-17T18:07:37.805Z] 📢 Notifying 5 members about new group event creation
+[2026-03-17T18:08:23.546Z] 🚀 Server logging initialized
+[2026-03-17T18:08:26.818Z] 🚀 Server logging initialized
+[2026-03-17T18:08:30.196Z] 🚀 Server logging initialized
+[2026-03-17T18:08:50.466Z] 🚀 Server logging initialized
+[2026-03-17T18:09:07.625Z] 🚀 Server logging initialized
+[2026-03-17T18:09:09.781Z] POST /api/events
+[2026-03-17T18:09:09.911Z] 🔍 createEvent: Group visibility detected for groupId=69a29acfa5dcd715a49bd84f
+[2026-03-17T18:09:09.949Z] 🏢 createEvent: Resolved group Open source (C5VTHP)
+[2026-03-17T18:09:10.086Z] 📢 Notifying 5 members about new group event creation
+[2026-03-17T18:09:22.675Z] 🚀 Server logging initialized
+[2026-03-17T18:09:24.402Z] POST /api/events
+[2026-03-17T18:09:24.639Z] 🔍 createEvent: Group visibility detected for groupId=69a29acfa5dcd715a49bd84f
+[2026-03-17T18:09:24.692Z] 🏢 createEvent: Resolved group Open source (C5VTHP)
+[2026-03-17T18:09:24.878Z] 📢 Notifying 5 members about new group event creation
+[2026-03-17T18:09:59.226Z] 🚀 Server logging initialized
+[2026-03-17T18:12:24.631Z] POST /api/events
+[2026-03-17T18:12:24.701Z] 🔍 createEvent: Group visibility detected for groupId=69a29acfa5dcd715a49bd84f
+[2026-03-17T18:12:24.747Z] 🏢 createEvent: Resolved group Open source (C5VTHP)
+[2026-03-17T18:12:24.925Z] 📢 Notifying 5 members about new group event creation
+[2026-03-17T18:12:25.422Z] GET /api/events
+[2026-03-17T18:12:35.431Z] GET /api/notifications
+[2026-03-17T18:12:35.589Z] GET /api/notifications
+[2026-03-17T18:12:45.981Z] GET /api/auth/me
+[2026-03-17T18:12:46.126Z] GET /api/users/profile/groups
+[2026-03-17T18:12:46.138Z] GET /api/notifications
+[2026-03-17T18:12:46.264Z] GET /api/notifications
+[2026-03-17T18:12:48.018Z] GET /api/notifications?category=events
+[2026-03-17T18:12:58.861Z] GET /api/groups?admin=69a24d2ebc8e7bd08d34b2bc
+[2026-03-17T18:12:59.995Z] GET /api/groups/open-source-C5VTHP
+[2026-03-17T18:13:00.020Z] GET /api/events/group/open-source-C5VTHP/pending
+[2026-03-17T18:13:00.024Z] GET /api/groups/open-source-C5VTHP/requests
+[2026-03-17T18:13:00.028Z] GET /api/groups/open-source-C5VTHP/members/recent
+[2026-03-17T18:13:00.038Z] GET /api/groups/open-source-C5VTHP/members
+[2026-03-17T18:13:00.041Z] GET /api/groups/open-source-C5VTHP/posts
+[2026-03-17T18:14:35.290Z] GET /api/auth/me
+[2026-03-17T18:14:35.428Z] GET /api/groups/open-source-C5VTHP
+[2026-03-17T18:14:35.437Z] GET /api/groups/open-source-C5VTHP/posts
+[2026-03-17T18:14:35.439Z] GET /api/groups/open-source-C5VTHP/members
+[2026-03-17T18:14:35.441Z] GET /api/groups/open-source-C5VTHP/members/recent
+[2026-03-17T18:14:35.443Z] GET /api/groups/open-source-C5VTHP/requests
+[2026-03-17T18:14:35.447Z] GET /api/events/group/open-source-C5VTHP/pending
+[2026-03-17T18:14:35.778Z] GET /api/users/profile/groups
+[2026-03-17T18:15:26.006Z] PUT /api/events/69b991ff4d8e6ae2534a0ccd/reject
+[2026-03-17T18:15:27.661Z] PUT /api/events/69b9941af90e4428ce45987a/reject
+[2026-03-17T18:15:28.460Z] PUT /api/events/69b9983cf4c4ec1301141687/reject
+[2026-03-17T18:15:29.159Z] PUT /api/events/69b99842f4c4ec13011416a2/reject
+[2026-03-17T18:15:29.376Z] PUT /api/events/69b99842f4c4ec13011416a2/reject
+[2026-03-17T18:15:29.558Z] PUT /api/events/69b9984bf4c4ec13011416bd/reject
+[2026-03-17T18:15:30.479Z] PUT /api/events/69b99864f4c4ec13011416d8/reject
+[2026-03-17T18:15:31.180Z] PUT /api/events/69b99869f4c4ec13011416f3/reject
+[2026-03-17T18:15:32.042Z] PUT /api/events/69b998c555fe53aec2715009/reject
+[2026-03-17T18:15:32.855Z] PUT /api/events/69b998d4eb049be5818c5af3/reject
+[2026-03-17T18:15:33.621Z] PUT /api/events/69b99988f3c2dbed5e2a3974/reject
+[2026-03-17T18:15:39.058Z] GET /api/auth/me
+[2026-03-17T18:15:39.234Z] GET /api/users/profile/groups
+[2026-03-17T18:15:39.243Z] GET /api/events
+[2026-03-17T18:15:39.441Z] GET /api/events
+[2026-03-17T18:15:39.609Z] GET /api/events
+[2026-03-17T18:16:47.361Z] GET /api/auth/me
+[2026-03-17T18:16:47.515Z] GET /api/users/profile/groups
+[2026-03-17T18:16:47.525Z] GET /api/events
+[2026-03-17T18:16:47.715Z] GET /api/events
+[2026-03-17T18:16:47.954Z] GET /api/events
+[2026-03-17T18:16:52.183Z] GET /api/users/profile/groups
+[2026-03-17T18:17:40.465Z] POST /api/events
+[2026-03-17T18:17:40.511Z] 🔍 createEvent: Group visibility detected for groupId=69a29acfa5dcd715a49bd84f
+[2026-03-17T18:17:40.556Z] 🏢 createEvent: Resolved group Open source (C5VTHP)
+[2026-03-17T18:17:40.656Z] 📢 Notifying 5 members about new group event creation
+[2026-03-17T18:17:41.130Z] GET /api/events
+[2026-03-17T18:17:47.949Z] GET /api/auth/me
+[2026-03-17T18:17:48.181Z] GET /api/groups/open-source-C5VTHP
+[2026-03-17T18:17:48.191Z] GET /api/groups/open-source-C5VTHP/posts
+[2026-03-17T18:17:48.194Z] GET /api/groups/open-source-C5VTHP/members
+[2026-03-17T18:17:48.197Z] GET /api/groups/open-source-C5VTHP/members/recent
+[2026-03-17T18:17:48.199Z] GET /api/groups/open-source-C5VTHP/requests
+[2026-03-17T18:17:48.200Z] GET /api/events/group/open-source-C5VTHP/pending
+[2026-03-17T18:17:48.386Z] GET /api/users/profile/groups
+[2026-03-17T18:17:51.842Z] GET /api/notifications
+[2026-03-17T18:17:51.963Z] GET /api/notifications
+[2026-03-17T18:17:53.430Z] GET /api/notifications?category=events
+[2026-03-17T18:17:55.569Z] GET /api/groups/open-source-C5VTHP
+[2026-03-17T18:17:55.579Z] GET /api/groups/open-source-C5VTHP/posts
+[2026-03-17T18:17:55.581Z] GET /api/groups/open-source-C5VTHP/members
+[2026-03-17T18:17:55.582Z] GET /api/groups/open-source-C5VTHP/members/recent
+[2026-03-17T18:17:55.583Z] GET /api/groups/open-source-C5VTHP/requests
+[2026-03-17T18:17:55.585Z] GET /api/events/group/open-source-C5VTHP/pending
+[2026-03-17T18:17:57.802Z] PUT /api/events/69b99ac4f3c2dbed5e2a3c2c/approve
+[2026-03-17T18:17:58.266Z] 📢 Creating 5 group event approval notifications
+[2026-03-17T18:17:58.315Z] ✅ Saved 5 notifications to DB
+[2026-03-17T18:17:58.520Z] 🔌 Socket emitting to 69a246ebfbcdb2e1c1db9272
+[2026-03-17T18:17:58.652Z] 🔌 Socket emitting to 69a24d65bc8e7bd08d34b2ca
+[2026-03-17T18:17:58.728Z] 🔌 Socket emitting to 69a3868a4f758270f63ab93f
+[2026-03-17T18:17:58.803Z] 🔌 Socket emitting to 69a24ad823d0f27b35c0a407
+[2026-03-17T18:17:58.873Z] 🔌 Socket emitting to 69a354f470750278fdbaf425
+[2026-03-17T18:18:03.875Z] GET /api/notifications
+[2026-03-17T18:18:04.026Z] GET /api/notifications
+[2026-03-17T18:18:06.869Z] GET /api/auth/me
+[2026-03-17T18:18:07.067Z] GET /api/users/profile/groups
+[2026-03-17T18:18:07.076Z] GET /api/notifications
+[2026-03-17T18:18:07.232Z] GET /api/notifications
+[2026-03-17T18:18:12.201Z] GET /api/notifications
+[2026-03-17T18:18:12.387Z] GET /api/notifications
+[2026-03-17T18:18:14.136Z] GET /api/notifications?category=events
+[2026-03-17T18:18:19.871Z] GET /api/auth/me
+[2026-03-17T18:18:20.048Z] GET /api/users/profile/groups
+[2026-03-17T18:18:20.061Z] GET /api/notifications
+[2026-03-17T18:18:20.188Z] GET /api/notifications
+[2026-03-17T18:18:22.487Z] GET /api/notifications?category=events
+[2026-03-17T18:18:29.892Z] GET /api/notifications?category=events
+[2026-03-17T18:18:35.172Z] GET /api/auth/me
+[2026-03-17T18:18:35.605Z] GET /api/users/profile/groups
+[2026-03-17T18:18:35.614Z] GET /api/notifications
+[2026-03-17T18:18:35.740Z] GET /api/notifications
+[2026-03-17T18:18:38.270Z] GET /api/notifications?category=events
+[2026-03-17T18:18:39.818Z] GET /api/notifications
+[2026-03-17T18:18:49.175Z] GET /api/auth/me
+[2026-03-17T18:18:49.355Z] GET /api/users/profile/groups
+[2026-03-17T18:18:49.366Z] GET /api/notifications
+[2026-03-17T18:18:49.493Z] GET /api/notifications
+[2026-03-17T18:19:01.002Z] GET /api/notifications?category=events
+[2026-03-17T18:19:03.090Z] GET /api/notifications
+[2026-03-17T18:21:25.284Z] GET /api/notifications?category=events
+[2026-03-17T18:21:55.046Z] GET /api/notifications
+[2026-03-17T18:22:25.761Z] 🚀 Server logging initialized
+[2026-03-17T18:22:33.906Z] GET /api/notifications
+[2026-03-17T18:22:34.011Z] GET /api/notifications
+[2026-03-17T18:22:34.188Z] GET /api/notifications
+[2026-03-17T18:23:53.960Z] GET /api/notifications?category=events
+[2026-03-17T18:24:01.024Z] GET /api/notifications?category=events
+[2026-03-17T18:24:06.827Z] GET /api/notifications?category=groups
+[2026-03-17T18:25:11.500Z] GET /api/notifications
+[2026-03-17T18:25:11.885Z] GET /api/notifications
+[2026-03-17T18:25:12.110Z] GET /api/notifications
+[2026-03-17T18:26:39.188Z] GET /api/posts
+[2026-03-17T18:26:46.230Z] PUT /api/users/69a24ad823d0f27b35c0a407/follow
+[2026-03-17T18:26:46.493Z] 🔔 Creating notification: recipient=69a24ad823d0f27b35c0a407, type=follow
+[2026-03-17T18:26:46.625Z] 🔌 Emitting notification to room: 69a24ad823d0f27b35c0a407
+[2026-03-17T18:26:57.647Z] GET /api/users/handle/RoQaBM
+[2026-03-17T18:26:59.343Z] PUT /api/users/69a24d2ebc8e7bd08d34b2bc/follow
+[2026-03-17T18:26:59.646Z] 🔔 Creating notification: recipient=69a24d2ebc8e7bd08d34b2bc, type=follow
+[2026-03-17T18:26:59.758Z] 🔌 Emitting notification to room: 69a24d2ebc8e7bd08d34b2bc
+[2026-03-17T18:27:04.252Z] GET /api/auth/me
+[2026-03-17T18:27:04.773Z] GET /api/users/profile/groups
+[2026-03-17T18:27:04.781Z] GET /api/users/handle/RoQaBM
+[2026-03-17T18:27:11.283Z] GET /api/posts
+[2026-03-17T18:27:18.409Z] GET /api/groups/open-source-C5VTHP
+[2026-03-17T18:27:18.427Z] GET /api/groups/open-source-C5VTHP/posts
+[2026-03-17T18:27:18.430Z] GET /api/groups/open-source-C5VTHP/members
+[2026-03-17T18:27:21.173Z] GET /api/groups/open-source-C5VTHP
+[2026-03-17T18:27:21.182Z] GET /api/groups/open-source-C5VTHP/members
+[2026-03-17T18:27:36.589Z] PUT /api/users/69a3868a4f758270f63ab93f/follow
+[2026-03-17T18:27:36.797Z] 🔔 Creating notification: recipient=69a3868a4f758270f63ab93f, type=follow
+[2026-03-17T18:27:36.906Z] 🔌 Emitting notification to room: 69a3868a4f758270f63ab93f
+[2026-03-17T18:27:56.204Z] GET /api/auth/me
+[2026-03-17T18:27:56.703Z] GET /api/users/profile/groups
+[2026-03-17T18:28:09.309Z] GET /api/posts
+[2026-03-17T18:28:25.668Z] GET /api/posts
+[2026-03-17T18:30:41.118Z] 🚀 Server logging initialized
+[2026-03-17T18:30:48.510Z] 🚀 Server logging initialized
+[2026-03-17T18:30:55.806Z] 🚀 Server logging initialized
+[2026-03-17T18:32:20.460Z] GET /api/auth/me
+[2026-03-17T18:32:49.056Z] GET /api/users/profile/groups
+[2026-03-17T18:32:49.077Z] GET /api/users/profile/suggested
+[2026-03-17T18:32:49.117Z] GET /api/auth/me
+[2026-03-17T18:32:49.140Z] GET /api/users/profile/suggested
+[2026-03-17T18:32:49.324Z] GET /api/auth/me
+[2026-03-17T18:32:49.682Z] GET /api/users/profile/suggested
+[2026-03-17T18:32:49.822Z] GET /api/users/profile/suggested
+[2026-03-17T18:32:57.899Z] GET /api/users/profile/suggested
+[2026-03-17T18:32:57.907Z] GET /api/users/profile/suggested
+[2026-03-17T18:33:05.502Z] GET /api/auth/me
+[2026-03-17T18:33:05.785Z] GET /api/users/profile/groups
+[2026-03-17T18:33:05.796Z] GET /api/users/profile/suggested
+[2026-03-17T18:33:13.519Z] GET /api/posts
+[2026-03-17T18:33:17.566Z] GET /api/users/profile/suggested
+[2026-03-17T18:34:13.785Z] GET /api/auth/me
+[2026-03-17T18:34:14.345Z] GET /api/users/profile/groups
+[2026-03-17T18:34:14.356Z] GET /api/users/profile/suggested
+[2026-03-17T18:34:37.766Z] GET /api/posts
+[2026-03-17T18:34:57.582Z] PUT /api/users/69a24ad823d0f27b35c0a407/follow
+[2026-03-17T18:34:57.809Z] 🔔 Creating notification: recipient=69a24ad823d0f27b35c0a407, type=follow
+[2026-03-17T18:34:57.942Z] 🔌 Emitting notification to room: 69a24ad823d0f27b35c0a407
+[2026-03-17T18:35:02.962Z] GET /api/auth/me
+[2026-03-17T18:35:03.194Z] GET /api/users/profile/groups
+[2026-03-17T18:35:03.203Z] GET /api/users/profile/suggested
+[2026-03-17T18:35:07.459Z] PUT /api/users/69a24ad823d0f27b35c0a407/unfollow
+[2026-03-17T18:35:12.236Z] GET /api/auth/me
+[2026-03-17T18:35:12.402Z] GET /api/users/profile/groups
+[2026-03-17T18:35:12.412Z] GET /api/users/profile/suggested
+[2026-03-17T18:35:17.452Z] GET /api/posts
+[2026-03-17T18:35:27.495Z] GET /api/users/profile/suggested
+[2026-03-17T18:35:37.597Z] GET /api/users/profile/suggested
+[2026-03-17T18:35:44.418Z] GET /api/posts
+[2026-03-17T18:35:52.701Z] GET /api/groups/open-source-C5VTHP
+[2026-03-17T18:35:52.710Z] GET /api/groups/open-source-C5VTHP/posts
+[2026-03-17T18:35:52.714Z] GET /api/groups/open-source-C5VTHP/members
+[2026-03-17T18:35:57.164Z] GET /api/posts
+[2026-03-17T18:37:04.882Z] GET /api/users/profile/suggested
+[2026-03-17T18:40:51.902Z] GET /api/users/profile/suggested
+[2026-03-17T18:40:51.916Z] GET /api/events
+[2026-03-17T18:41:39.543Z] GET /api/users/profile/suggested
+[2026-03-17T18:41:39.552Z] GET /api/events
+[2026-03-17T18:41:39.558Z] GET /api/posts
+[2026-03-17T18:41:48.273Z] GET /api/events
+[2026-03-17T18:41:48.432Z] GET /api/events
+[2026-03-17T18:41:48.598Z] GET /api/events
+[2026-03-17T18:42:03.954Z] GET /api/users/profile/suggested
+[2026-03-17T18:42:03.963Z] GET /api/events
+[2026-03-17T18:42:03.965Z] GET /api/posts
+[2026-03-17T18:42:23.292Z] GET /api/users/profile/suggested
+[2026-03-17T18:42:23.300Z] GET /api/events
+[2026-03-17T18:42:23.306Z] GET /api/posts
+[2026-03-17T18:42:26.249Z] GET /api/users/profile/suggested
+[2026-03-17T18:42:26.255Z] GET /api/events
+[2026-03-17T18:42:26.260Z] GET /api/posts
+[2026-03-17T18:43:38.864Z] GET /api/users/profile/suggested
+[2026-03-17T18:43:38.873Z] GET /api/events
+[2026-03-17T18:43:38.874Z] GET /api/users/profile/suggested
+[2026-03-17T18:43:38.876Z] GET /api/events
+[2026-03-17T18:43:40.417Z] GET /api/users/profile/suggested
+[2026-03-17T18:43:40.746Z] GET /api/users/profile/suggested
+[2026-03-17T18:43:40.748Z] GET /api/events
+[2026-03-17T18:43:40.765Z] GET /api/events
+[2026-03-17T18:43:43.881Z] GET /api/users/profile/suggested
+[2026-03-17T18:43:43.896Z] GET /api/events
+[2026-03-17T18:43:43.968Z] GET /api/users/profile/suggested
+[2026-03-17T18:43:44.014Z] GET /api/events
+[2026-03-17T18:43:46.159Z] GET /api/users/profile/suggested
+[2026-03-17T18:43:46.173Z] GET /api/events
+[2026-03-17T18:43:46.179Z] GET /api/posts
+[2026-03-17T18:43:51.412Z] GET /api/users/profile/suggested
+[2026-03-17T18:43:51.419Z] GET /api/events
+[2026-03-17T18:43:51.421Z] GET /api/posts
+[2026-03-17T18:43:54.200Z] GET /api/users/profile/suggested
+[2026-03-17T18:43:54.207Z] GET /api/events
+[2026-03-17T18:43:54.210Z] GET /api/posts
+[2026-03-17T18:44:09.881Z] GET /api/users/profile/suggested
+[2026-03-17T18:44:09.894Z] GET /api/events
+[2026-03-17T18:44:09.908Z] GET /api/users/profile/suggested
+[2026-03-17T18:44:09.910Z] GET /api/events
+[2026-03-17T18:44:13.524Z] GET /api/events
+[2026-03-17T18:44:13.708Z] GET /api/events
+[2026-03-17T18:44:13.883Z] GET /api/events
+[2026-03-17T18:44:15.977Z] GET /api/users/profile/suggested
+[2026-03-17T18:44:15.979Z] GET /api/events
+[2026-03-17T18:44:15.981Z] GET /api/posts
+[2026-03-17T18:45:24.878Z] GET /api/users/profile/suggested
+[2026-03-17T18:45:24.894Z] GET /api/events
+[2026-03-17T18:45:24.898Z] GET /api/users/profile/suggested
+[2026-03-17T18:45:24.902Z] GET /api/events
+[2026-03-17T18:46:39.285Z] GET /api/users/profile/suggested
+[2026-03-17T18:46:39.294Z] GET /api/events
+[2026-03-17T18:46:39.296Z] GET /api/posts
+[2026-03-17T18:50:12.309Z] GET /api/users/69a354f470750278fdbaf425
+[2026-03-17T18:50:26.872Z] GET /api/users/69a354f470750278fdbaf425
+[2026-03-17T18:51:02.881Z] GET /api/users/profile/suggested
+[2026-03-17T18:53:16.905Z] GET /api/users/69a354f470750278fdbaf425
+[2026-03-17T18:53:31.874Z] GET /api/users/69a354f470750278fdbaf425
+[2026-03-17T18:53:43.899Z] GET /api/users/69a354f470750278fdbaf425
+[2026-03-17T18:54:55.862Z] GET /api/users/profile/groups
+[2026-03-17T18:55:03.749Z] GET /api/users/profile/suggested
+[2026-03-17T18:55:03.759Z] GET /api/events
+[2026-03-17T18:55:03.761Z] GET /api/posts
+[2026-03-17T18:55:05.394Z] GET /api/users/69a354f470750278fdbaf425
+[2026-03-17T18:55:05.400Z] GET /api/users/profile/suggested
+[2026-03-17T18:55:05.537Z] GET /api/users/69a354f470750278fdbaf425
+[2026-03-17T18:55:44.549Z] GET /api/users/69a354f470750278fdbaf425
+[2026-03-17T18:56:17.471Z] GET /api/users/profile/suggested
+[2026-03-17T18:56:21.498Z] GET /api/users/profile/suggested
+[2026-03-17T18:56:21.509Z] GET /api/events
+[2026-03-17T18:56:21.511Z] GET /api/posts
+[2026-03-17T18:56:22.991Z] GET /api/users/69a354f470750278fdbaf425
+[2026-03-17T18:56:22.996Z] GET /api/users/profile/suggested
+[2026-03-17T18:56:23.254Z] GET /api/users/69a354f470750278fdbaf425
+[2026-03-17T18:57:13.904Z] GET /api/users/69a354f470750278fdbaf425
+[2026-03-17T18:57:23.928Z] GET /api/users/69a354f470750278fdbaf425
+[2026-03-17T18:57:33.877Z] GET /api/users/69a354f470750278fdbaf425
+[2026-03-17T18:57:37.886Z] GET /api/users/69a354f470750278fdbaf425
+[2026-03-17T18:57:42.244Z] GET /api/auth/me
+[2026-03-17T18:57:42.428Z] GET /api/users/profile/groups
+[2026-03-17T18:57:42.446Z] GET /api/users/69a354f470750278fdbaf425
+[2026-03-17T18:57:42.449Z] GET /api/users/profile/suggested
+[2026-03-17T18:57:42.543Z] GET /api/users/69a354f470750278fdbaf425
+[2026-03-17T18:58:12.903Z] GET /api/users/69a354f470750278fdbaf425
+[2026-03-17T18:58:18.919Z] GET /api/users/69a354f470750278fdbaf425
+[2026-03-17T18:58:45.889Z] GET /api/users/69a354f470750278fdbaf425
+[2026-03-17T18:58:52.946Z] GET /api/users/69a354f470750278fdbaf425
+[2026-03-17T18:58:53.882Z] GET /api/users/69a354f470750278fdbaf425
+[2026-03-17T18:58:57.027Z] GET /api/users/69a354f470750278fdbaf425
+[2026-03-17T18:59:03.043Z] GET /api/users/69a354f470750278fdbaf425
+[2026-03-17T19:00:01.853Z] GET /api/users/69a354f470750278fdbaf425
+[2026-03-17T19:00:19.860Z] GET /api/users/69a354f470750278fdbaf425
+[2026-03-17T19:01:05.697Z] GET /api/users/69a354f470750278fdbaf425
+[2026-03-17T19:01:17.862Z] GET /api/users/69a354f470750278fdbaf425
+[2026-03-17T19:01:33.688Z] GET /api/users/69a354f470750278fdbaf425
+[2026-03-17T19:02:06.798Z] GET /api/users/profile/suggested
+[2026-03-17T19:02:26.081Z] GET /api/users/profile/suggested
+[2026-03-17T19:02:26.090Z] GET /api/events
+[2026-03-17T19:02:26.093Z] GET /api/posts
+[2026-03-17T19:02:27.665Z] GET /api/users/69a354f470750278fdbaf425
+[2026-03-17T19:02:27.671Z] GET /api/users/profile/suggested
+[2026-03-17T19:02:27.763Z] GET /api/users/69a354f470750278fdbaf425
+[2026-03-17T19:03:59.868Z] GET /api/users/69a354f470750278fdbaf425
+[2026-03-17T19:05:28.909Z] GET /api/users/69a354f470750278fdbaf425
+[2026-03-17T19:05:28.923Z] GET /api/users/profile/suggested
+[2026-03-17T19:05:28.927Z] GET /api/auth/me
+[2026-03-17T19:05:29.368Z] GET /api/users/69a354f470750278fdbaf425
+[2026-03-17T19:05:29.832Z] GET /api/users/69a354f470750278fdbaf425
+[2026-03-17T19:05:29.847Z] GET /api/users/profile/suggested
+[2026-03-17T19:05:29.969Z] GET /api/users/69a354f470750278fdbaf425
+[2026-03-17T19:05:37.869Z] GET /api/users/69a354f470750278fdbaf425
+[2026-03-17T19:05:45.868Z] GET /api/users/69a354f470750278fdbaf425
+[2026-03-17T19:05:47.865Z] GET /api/users/69a354f470750278fdbaf425
+[2026-03-17T19:05:50.856Z] GET /api/users/69a354f470750278fdbaf425
+[2026-03-17T19:06:26.899Z] GET /api/users/69a354f470750278fdbaf425
+[2026-03-17T19:06:26.904Z] GET /api/users/profile/suggested
+[2026-03-17T19:06:26.910Z] GET /api/auth/me
+[2026-03-17T19:06:27.009Z] GET /api/users/69a354f470750278fdbaf425
+[2026-03-17T19:06:27.116Z] GET /api/users/69a354f470750278fdbaf425
+[2026-03-17T19:06:27.119Z] GET /api/users/profile/suggested
+[2026-03-17T19:06:27.193Z] GET /api/users/69a354f470750278fdbaf425
+[2026-03-17T19:07:07.876Z] GET /api/users/69a354f470750278fdbaf425
+[2026-03-17T19:07:09.875Z] GET /api/users/69a354f470750278fdbaf425
+[2026-03-17T19:07:11.865Z] GET /api/users/69a354f470750278fdbaf425
+[2026-03-17T19:07:39.540Z] GET /api/users/69a246ebfbcdb2e1c1db9272
+[2026-03-17T19:07:39.546Z] GET /api/users/profile/suggested
+[2026-03-17T19:07:39.673Z] GET /api/users/69a246ebfbcdb2e1c1db9272
+[2026-03-17T19:07:42.969Z] GET /api/auth/me
+[2026-03-17T19:07:43.588Z] GET /api/users/profile/groups
+[2026-03-17T19:07:43.594Z] GET /api/users/69a246ebfbcdb2e1c1db9272
+[2026-03-17T19:07:43.598Z] GET /api/users/profile/suggested
+[2026-03-17T19:07:43.736Z] GET /api/users/69a246ebfbcdb2e1c1db9272
+[2026-03-17T19:08:12.860Z] GET /api/users/69a354f470750278fdbaf425
+[2026-03-17T19:08:12.865Z] GET /api/users/69a246ebfbcdb2e1c1db9272
+[2026-03-17T19:08:16.702Z] GET /api/users/69a246ebfbcdb2e1c1db9272
+[2026-03-17T19:08:16.865Z] GET /api/users/69a354f470750278fdbaf425
+[2026-03-17T19:08:22.923Z] GET /api/users/69a246ebfbcdb2e1c1db9272
+[2026-03-17T19:08:22.971Z] GET /api/users/69a354f470750278fdbaf425
+[2026-03-17T19:08:52.861Z] GET /api/users/69a354f470750278fdbaf425
+[2026-03-17T19:08:52.865Z] GET /api/users/69a246ebfbcdb2e1c1db9272
+[2026-03-17T19:09:19.018Z] GET /api/auth/me
+[2026-03-17T19:09:19.282Z] GET /api/users/profile/groups
+[2026-03-17T19:09:19.291Z] GET /api/users/69a246ebfbcdb2e1c1db9272
+[2026-03-17T19:09:19.293Z] GET /api/users/profile/suggested
+[2026-03-17T19:09:19.425Z] GET /api/users/69a246ebfbcdb2e1c1db9272
+[2026-03-17T19:09:24.950Z] GET /api/auth/me
+[2026-03-17T19:09:25.163Z] GET /api/users/profile/groups
+[2026-03-17T19:09:25.173Z] GET /api/users/69a354f470750278fdbaf425
+[2026-03-17T19:09:25.176Z] GET /api/users/profile/suggested
+[2026-03-17T19:09:25.291Z] GET /api/users/69a354f470750278fdbaf425
+[2026-03-17T19:09:29.322Z] GET /api/auth/me
+[2026-03-17T19:09:29.548Z] GET /api/users/profile/groups
+[2026-03-17T19:09:29.559Z] GET /api/users/69a354f470750278fdbaf425
+[2026-03-17T19:09:29.563Z] GET /api/users/profile/suggested
+[2026-03-17T19:09:29.731Z] GET /api/users/69a354f470750278fdbaf425
+[2026-03-17T19:09:33.668Z] GET /api/auth/me
+[2026-03-17T19:09:33.876Z] GET /api/users/profile/groups
+[2026-03-17T19:09:33.878Z] GET /api/users/69a246ebfbcdb2e1c1db9272
+[2026-03-17T19:09:33.894Z] GET /api/users/profile/suggested
+[2026-03-17T19:09:34.035Z] GET /api/users/69a246ebfbcdb2e1c1db9272
+[2026-03-17T19:10:04.612Z] GET /api/auth/me
+[2026-03-17T19:10:04.807Z] GET /api/users/profile/groups
+[2026-03-17T19:10:04.812Z] GET /api/users/69a354f470750278fdbaf425
+[2026-03-17T19:10:04.835Z] GET /api/users/profile/suggested
+[2026-03-17T19:10:04.919Z] GET /api/users/69a354f470750278fdbaf425
+[2026-03-17T19:10:12.857Z] GET /api/auth/me
+[2026-03-17T19:10:13.072Z] GET /api/users/profile/groups
+[2026-03-17T19:10:13.081Z] GET /api/users/69a246ebfbcdb2e1c1db9272
+[2026-03-17T19:10:13.084Z] GET /api/users/profile/suggested
+[2026-03-17T19:10:13.199Z] GET /api/users/69a246ebfbcdb2e1c1db9272
+[2026-03-17T19:10:43.215Z] GET /api/auth/me
+[2026-03-17T19:10:43.534Z] GET /api/users/profile/groups
+[2026-03-17T19:10:43.542Z] GET /api/users/69a246ebfbcdb2e1c1db9272
+[2026-03-17T19:10:43.545Z] GET /api/users/profile/suggested
+[2026-03-17T19:10:43.727Z] GET /api/users/69a246ebfbcdb2e1c1db9272
+[2026-03-17T19:10:47.828Z] GET /api/auth/me
+[2026-03-17T19:10:48.006Z] GET /api/users/profile/groups
+[2026-03-17T19:10:48.017Z] GET /api/users/69a354f470750278fdbaf425
+[2026-03-17T19:10:48.019Z] GET /api/users/profile/suggested
+[2026-03-17T19:10:48.127Z] GET /api/users/69a354f470750278fdbaf425
+[2026-03-17T19:11:08.867Z] GET /api/users/69a354f470750278fdbaf425
+[2026-03-17T19:11:08.871Z] GET /api/users/69a246ebfbcdb2e1c1db9272
+[2026-03-17T19:11:13.866Z] GET /api/users/69a246ebfbcdb2e1c1db9272
+[2026-03-17T19:11:13.871Z] GET /api/users/69a354f470750278fdbaf425
+[2026-03-17T19:11:15.866Z] GET /api/users/69a354f470750278fdbaf425
+[2026-03-17T19:11:15.869Z] GET /api/users/69a246ebfbcdb2e1c1db9272
+[2026-03-17T19:11:17.858Z] GET /api/users/69a246ebfbcdb2e1c1db9272
+[2026-03-17T19:11:17.863Z] GET /api/users/69a354f470750278fdbaf425
+[2026-03-17T19:11:18.859Z] GET /api/users/69a246ebfbcdb2e1c1db9272
+[2026-03-17T19:11:18.868Z] GET /api/users/69a354f470750278fdbaf425
+[2026-03-17T19:11:21.858Z] GET /api/users/69a246ebfbcdb2e1c1db9272
+[2026-03-17T19:11:21.863Z] GET /api/users/69a354f470750278fdbaf425
+[2026-03-17T19:11:26.786Z] GET /api/users/69a354f470750278fdbaf425
+[2026-03-17T19:11:26.863Z] GET /api/users/69a246ebfbcdb2e1c1db9272
+[2026-03-17T19:11:29.749Z] GET /api/auth/me
+[2026-03-17T19:11:29.936Z] GET /api/users/profile/groups
+[2026-03-17T19:11:29.947Z] GET /api/users/69a354f470750278fdbaf425
+[2026-03-17T19:11:29.950Z] GET /api/users/profile/suggested
+[2026-03-17T19:11:30.084Z] GET /api/users/69a354f470750278fdbaf425
+[2026-03-17T19:11:34.614Z] GET /api/auth/me
+[2026-03-17T19:11:34.833Z] GET /api/users/69a246ebfbcdb2e1c1db9272
+[2026-03-17T19:11:34.838Z] GET /api/users/profile/groups
+[2026-03-17T19:11:34.845Z] GET /api/users/profile/suggested
+[2026-03-17T19:11:35.000Z] GET /api/users/69a246ebfbcdb2e1c1db9272
+[2026-03-17T19:11:43.453Z] GET /api/users/profile/suggested
+[2026-03-17T19:11:43.463Z] GET /api/events
+[2026-03-17T19:11:43.465Z] GET /api/posts
+[2026-03-17T19:11:48.567Z] GET /api/events
+[2026-03-17T19:11:48.778Z] GET /api/events
+[2026-03-17T19:11:48.934Z] GET /api/events
+[2026-03-17T19:11:51.785Z] GET /api/users/profile/suggested
+[2026-03-17T19:11:51.796Z] GET /api/events
+[2026-03-17T19:11:51.798Z] GET /api/posts
+[2026-03-17T20:31:46.825Z] GET /api/auth/me
+[2026-03-17T20:31:47.898Z] GET /api/users/profile/groups
+[2026-03-17T20:31:47.903Z] GET /api/users/69a354f470750278fdbaf425
+[2026-03-17T20:31:47.907Z] GET /api/users/profile/suggested
+[2026-03-17T20:31:48.101Z] GET /api/users/69a354f470750278fdbaf425
+[2026-03-17T20:31:51.398Z] GET /api/users/profile/suggested
+[2026-03-17T20:31:51.405Z] GET /api/events
+[2026-03-17T20:31:51.412Z] GET /api/posts
+[2026-03-17T20:33:16.544Z] 🚀 Server logging initialized
+[2026-03-17T20:33:26.323Z] 🚀 Server logging initialized
+[2026-03-17T20:33:34.828Z] 🚀 Server logging initialized
+[2026-03-17T20:34:03.276Z] GET /api/auth/me
+[2026-03-17T20:34:05.249Z] GET /api/users/profile/groups
+[2026-03-17T20:34:05.409Z] GET /api/users/profile/suggested
+[2026-03-17T20:34:05.421Z] GET /api/events
+[2026-03-17T20:34:05.516Z] GET /api/posts
+[2026-03-17T20:34:06.153Z] GET /api/auth/me
+[2026-03-17T20:34:06.958Z] GET /api/users/profile/groups
+[2026-03-17T20:34:06.988Z] GET /api/users/profile/suggested
+[2026-03-17T20:34:07.010Z] GET /api/events
+[2026-03-17T20:34:07.014Z] GET /api/posts
+[2026-03-17T20:34:07.284Z] GET /api/auth/me
+[2026-03-17T20:34:08.065Z] GET /api/users/profile/groups
+[2026-03-17T20:34:08.075Z] GET /api/users/profile/suggested
+[2026-03-17T20:34:08.078Z] GET /api/events
+[2026-03-17T20:34:08.099Z] GET /api/posts
+[2026-03-17T20:35:18.103Z] GET /api/posts
+[2026-03-17T20:35:18.117Z] GET /api/auth/me
+[2026-03-17T20:35:18.144Z] GET /api/posts
+[2026-03-17T20:35:18.183Z] GET /api/auth/me
+[2026-03-17T20:35:18.254Z] GET /api/posts
+[2026-03-17T20:35:18.280Z] GET /api/auth/me
+[2026-03-17T20:35:19.262Z] GET /api/users/profile/suggested
+[2026-03-17T20:35:19.270Z] GET /api/events
+[2026-03-17T20:35:19.280Z] GET /api/posts
+[2026-03-17T20:35:19.303Z] GET /api/users/profile/suggested
+[2026-03-17T20:35:19.319Z] GET /api/events
+[2026-03-17T20:35:19.324Z] GET /api/posts
+[2026-03-17T20:35:19.437Z] GET /api/users/profile/suggested
+[2026-03-17T20:35:19.449Z] GET /api/events
+[2026-03-17T20:35:19.472Z] GET /api/posts
+[2026-03-17T20:35:29.507Z] 🚀 Server logging initialized
+[2026-03-17T20:35:44.840Z] GET /api/auth/me
+[2026-03-17T20:35:45.553Z] GET /api/users/profile/groups
+[2026-03-17T20:35:45.578Z] GET /api/users/profile/suggested
+[2026-03-17T20:35:45.594Z] GET /api/events
+[2026-03-17T20:35:45.667Z] GET /api/posts
+[2026-03-17T20:35:46.791Z] GET /api/auth/me
+[2026-03-17T20:35:47.380Z] GET /api/users/profile/groups
+[2026-03-17T20:35:47.392Z] GET /api/users/profile/suggested
+[2026-03-17T20:35:47.414Z] GET /api/events
+[2026-03-17T20:35:47.435Z] GET /api/posts
+[2026-03-17T20:35:47.686Z] GET /api/auth/me
+[2026-03-17T20:35:48.503Z] GET /api/users/profile/groups
+[2026-03-17T20:35:48.515Z] GET /api/users/profile/suggested
+[2026-03-17T20:35:48.533Z] GET /api/events
+[2026-03-17T20:35:48.562Z] GET /api/posts
+[2026-03-17T20:40:37.795Z] GET /api/auth/me
+[2026-03-17T20:40:38.073Z] GET /api/users/profile/groups
+[2026-03-17T20:40:38.084Z] GET /api/users/profile/suggested
+[2026-03-17T20:40:38.092Z] GET /api/events
+[2026-03-17T20:40:38.104Z] GET /api/posts/saved
+[2026-03-17T20:40:51.956Z] GET /api/users/profile/groups
+[2026-03-17T20:40:57.778Z] GET /api/users/profile/suggested
+[2026-03-17T20:40:57.786Z] GET /api/events
+[2026-03-17T20:40:57.794Z] GET /api/posts
+[2026-03-17T20:40:59.993Z] GET /api/users/profile/suggested
+[2026-03-17T20:41:00.003Z] GET /api/events
+[2026-03-17T20:41:00.013Z] GET /api/posts/saved
+[2026-03-17T20:41:09.379Z] GET /api/users/profile/suggested
+[2026-03-17T20:41:09.388Z] GET /api/events
+[2026-03-17T20:41:09.398Z] GET /api/posts
+[2026-03-17T20:43:09.631Z] GET /api/auth/me
+[2026-03-17T20:43:09.791Z] GET /api/users/profile/groups
+[2026-03-17T20:43:09.803Z] GET /api/users/profile/suggested
+[2026-03-17T20:43:09.810Z] GET /api/events
+[2026-03-17T20:43:09.818Z] GET /api/posts
+[2026-03-17T20:43:13.117Z] PUT /api/posts/69b9444c0754af1af3eb4399/save
+[2026-03-17T20:43:18.081Z] GET /api/users/profile/suggested
+[2026-03-17T20:43:18.089Z] GET /api/events
+[2026-03-17T20:43:18.098Z] GET /api/posts/saved
+[2026-03-17T20:43:22.007Z] GET /api/auth/me
+[2026-03-17T20:43:22.174Z] GET /api/users/profile/groups
+[2026-03-17T20:43:22.181Z] GET /api/users/profile/suggested
+[2026-03-17T20:43:22.188Z] GET /api/events
+[2026-03-17T20:43:22.195Z] GET /api/posts/saved
+[2026-03-17T20:45:34.965Z] 🚀 Server logging initialized
+[2026-03-17T20:45:39.815Z] GET /api/auth/me
+[2026-03-17T20:45:40.194Z] GET /api/users/profile/groups
+[2026-03-17T20:45:40.208Z] GET /api/users/profile/suggested
+[2026-03-17T20:45:40.218Z] GET /api/events
+[2026-03-17T20:45:40.228Z] GET /api/posts/saved
+[2026-03-17T20:45:59.219Z] 🚀 Server logging initialized
+[2026-03-17T20:46:04.574Z] 🚀 Server logging initialized
+[2026-03-17T20:46:22.221Z] GET /api/auth/me
+[2026-03-17T20:46:23.585Z] GET /api/users/profile/groups
+[2026-03-17T20:46:23.630Z] GET /api/users/profile/suggested
+[2026-03-17T20:46:24.067Z] GET /api/events
+[2026-03-17T20:46:24.289Z] GET /api/posts/saved
+[2026-03-17T20:46:25.530Z] GET /api/auth/me
+[2026-03-17T20:46:26.282Z] GET /api/users/profile/groups
+[2026-03-17T20:46:26.304Z] GET /api/users/profile/suggested
+[2026-03-17T20:46:26.556Z] GET /api/events
+[2026-03-17T20:46:26.588Z] GET /api/posts
+[2026-03-17T20:46:27.178Z] GET /api/auth/me
+[2026-03-17T20:46:27.635Z] GET /api/users/profile/groups
+[2026-03-17T20:46:27.644Z] GET /api/users/profile/suggested
+[2026-03-17T20:46:27.653Z] GET /api/events
+[2026-03-17T20:46:27.662Z] GET /api/posts
+[2026-03-17T20:46:32.001Z] GET /api/users/profile/suggested
+[2026-03-17T20:46:32.013Z] GET /api/events
+[2026-03-17T20:46:32.022Z] GET /api/posts/saved
+[2026-03-17T20:49:36.559Z] GET /api/auth/me
+[2026-03-17T20:49:36.840Z] GET /api/users/profile/groups
+[2026-03-17T20:49:36.854Z] GET /api/users/profile/suggested
+[2026-03-17T20:49:36.871Z] GET /api/events
+[2026-03-17T20:49:36.886Z] GET /api/posts/saved
+[2026-03-17T20:49:39.465Z] GET /api/users/profile/suggested
+[2026-03-17T20:49:39.474Z] GET /api/events
+[2026-03-17T20:49:39.482Z] GET /api/posts
+[2026-03-17T20:49:44.741Z] PUT /api/posts/69a62c5240556646477d8b48/save
+[2026-03-17T20:49:50.664Z] GET /api/users/profile/suggested
+[2026-03-17T20:49:50.674Z] GET /api/events
+[2026-03-17T20:49:50.682Z] GET /api/posts/saved
+[2026-03-17T20:50:05.377Z] GET /api/users/profile/suggested
+[2026-03-17T20:50:05.384Z] GET /api/events
+[2026-03-17T20:50:05.392Z] GET /api/posts
+[2026-03-17T20:50:11.217Z] PUT /api/posts/69b9444c0754af1af3eb4399/save
+[2026-03-17T20:50:14.845Z] PUT /api/posts/69b9444c0754af1af3eb4399/save
+[2026-03-17T20:50:17.848Z] PUT /api/posts/69b9444c0754af1af3eb4399/save
+[2026-03-17T20:50:22.182Z] GET /api/users/profile/suggested
+[2026-03-17T20:50:22.193Z] GET /api/events
+[2026-03-17T20:50:22.200Z] GET /api/posts/saved
+[2026-03-17T20:52:10.279Z] 🚀 Server logging initialized
+[2026-03-17T20:52:31.514Z] 🚀 Server logging initialized
+[2026-03-17T20:54:38.072Z] GET /api/messages/conversations
+[2026-03-17T20:54:38.092Z] GET /api/messages/following
+[2026-03-17T20:54:42.685Z] GET /api/messages/69a96ca5049cc273d3f592a5
+[2026-03-17T20:54:45.322Z] GET /api/users/profile/suggested
+[2026-03-17T20:54:45.331Z] GET /api/events
+[2026-03-17T20:54:45.341Z] GET /api/posts
+[2026-03-17T20:54:55.281Z] GET /api/users/profile/suggested
+[2026-03-17T20:54:59.259Z] GET /api/users/handle/1kr61T
+[2026-03-17T20:54:59.462Z] GET /api/users/profile/suggested
+[2026-03-17T20:55:46.891Z] GET /api/auth/me
+[2026-03-17T20:55:47.049Z] GET /api/users/profile/groups
+[2026-03-17T20:55:47.062Z] GET /api/users/handle/1kr61T
+[2026-03-17T20:55:47.314Z] GET /api/users/profile/suggested
+[2026-03-17T20:58:49.911Z] GET /api/auth/me
+[2026-03-17T20:58:50.383Z] GET /api/users/profile/groups
+[2026-03-17T20:58:50.391Z] GET /api/users/profile/suggested
+[2026-03-17T20:58:50.401Z] GET /api/events
+[2026-03-17T20:58:50.410Z] GET /api/posts
+[2026-03-17T21:01:09.027Z] 🚀 Server logging initialized
+[2026-03-17T21:01:16.277Z] 🚀 Server logging initialized
+[2026-03-17T21:01:36.391Z] 🚀 Server logging initialized
+[2026-03-17T21:01:49.643Z] 🚀 Server logging initialized
+[2026-03-17T21:01:59.722Z] 🚀 Server logging initialized
+[2026-03-17T21:02:09.619Z] 🚀 Server logging initialized
+[2026-03-17T21:02:19.775Z] 🚀 Server logging initialized
+[2026-03-17T21:03:43.424Z] GET /api/users/profile/suggested
+[2026-03-17T21:03:45.983Z] GET /api/auth/me
+[2026-03-17T21:03:46.408Z] GET /api/users/profile/groups
+[2026-03-17T21:03:46.418Z] GET /api/users/profile/suggested
+[2026-03-17T21:03:49.394Z] GET /api/users/profile/suggested
+[2026-03-17T21:03:49.402Z] GET /api/events
+[2026-03-17T21:03:49.412Z] GET /api/posts
+[2026-03-17T21:03:53.496Z] GET /api/auth/me
+[2026-03-17T21:03:53.714Z] GET /api/users/profile/groups
+[2026-03-17T21:03:53.721Z] GET /api/users/profile/suggested
+[2026-03-17T21:03:53.729Z] GET /api/events
+[2026-03-17T21:03:53.743Z] GET /api/posts
+[2026-03-17T21:03:59.592Z] GET /api/users/profile/suggested
+[2026-03-17T21:03:59.601Z] GET /api/events
+[2026-03-17T21:03:59.610Z] GET /api/posts
+[2026-03-17T21:04:03.562Z] GET /api/auth/me
+[2026-03-17T21:04:03.763Z] GET /api/users/profile/groups
+[2026-03-17T21:04:03.772Z] GET /api/users/profile/suggested
+[2026-03-17T21:04:03.782Z] GET /api/events
+[2026-03-17T21:04:03.792Z] GET /api/posts
+[2026-03-17T21:04:25.472Z] GET /api/groups/web-development-prep-0XA0RD
+[2026-03-17T21:04:25.489Z] GET /api/groups/web-development-prep-0XA0RD/posts
+[2026-03-17T21:04:25.497Z] GET /api/groups/web-development-prep-0XA0RD/members
+[2026-03-17T21:05:23.359Z] GET /api/posts
+[2026-03-17T21:05:23.459Z] GET /api/posts
+[2026-03-17T21:05:28.972Z] GET /api/auth/me
+[2026-03-17T21:05:29.168Z] GET /api/groups/web-development-prep-0XA0RD
+[2026-03-17T21:05:29.183Z] GET /api/groups/web-development-prep-0XA0RD/posts
+[2026-03-17T21:05:29.198Z] GET /api/groups/web-development-prep-0XA0RD/members
+[2026-03-17T21:05:29.418Z] GET /api/users/profile/groups
+[2026-03-17T21:05:29.572Z] GET /api/users/profile/groups
+[2026-03-17T21:05:37.282Z] GET /api/users/profile/suggested
+[2026-03-17T21:05:37.292Z] GET /api/events
+[2026-03-17T21:05:37.302Z] GET /api/posts
+[2026-03-17T21:05:48.367Z] GET /api/posts
+[2026-03-17T21:05:48.376Z] GET /api/posts
+[2026-03-17T21:05:48.384Z] GET /api/posts
+[2026-03-17T21:06:00.045Z] GET /api/posts
+[2026-03-17T21:06:00.053Z] GET /api/posts
+[2026-03-17T21:06:00.068Z] GET /api/posts
+[2026-03-17T21:06:05.006Z] GET /api/groups/web-development-prep-0XA0RD
+[2026-03-17T21:06:05.021Z] GET /api/groups/web-development-prep-0XA0RD/posts
+[2026-03-17T21:06:05.031Z] GET /api/groups/web-development-prep-0XA0RD/members
+[2026-03-17T21:06:26.921Z] GET /api/groups/web-development-prep-0XA0RD
+[2026-03-17T21:06:26.932Z] GET /api/groups/web-development-prep-0XA0RD/posts
+[2026-03-17T21:06:26.934Z] GET /api/groups/web-development-prep-0XA0RD/members
+[2026-03-17T21:06:31.878Z] GET /api/groups/web-development-prep-0XA0RD
+[2026-03-17T21:06:31.903Z] GET /api/groups/web-development-prep-0XA0RD/posts
+[2026-03-17T21:06:31.911Z] GET /api/groups/web-development-prep-0XA0RD/members
+[2026-03-17T21:06:45.932Z] GET /api/users/profile/suggested
+[2026-03-17T21:06:45.939Z] GET /api/events
+[2026-03-17T21:06:45.946Z] GET /api/posts
+[2026-03-17T21:08:59.851Z] GET /api/auth/me
+[2026-03-17T21:09:00.070Z] GET /api/users/profile/groups
+[2026-03-17T21:09:00.081Z] GET /api/users/profile/suggested
+[2026-03-17T21:09:00.097Z] GET /api/events
+[2026-03-17T21:09:00.109Z] GET /api/posts
+[2026-03-17T21:09:13.526Z] GET /api/users/profile/suggested
+[2026-03-17T21:09:13.533Z] GET /api/events
+[2026-03-17T21:09:13.542Z] GET /api/posts/saved
+[2026-03-17T21:09:18.195Z] GET /api/users/profile/suggested
+[2026-03-17T21:09:18.202Z] GET /api/events
+[2026-03-17T21:09:18.209Z] GET /api/posts
+[2026-03-17T21:13:49.069Z] GET /api/users/profile/suggested
+[2026-03-17T21:13:49.076Z] GET /api/events
+[2026-03-17T21:13:49.085Z] GET /api/posts
+[2026-03-17T21:13:49.098Z] GET /api/auth/me
+[2026-03-17T21:13:49.112Z] GET /api/users/profile/suggested
+[2026-03-17T21:13:49.129Z] GET /api/events
+[2026-03-17T21:13:49.136Z] GET /api/posts
+[2026-03-17T21:13:49.154Z] GET /api/auth/me
+[2026-03-17T21:13:49.226Z] GET /api/users/profile/suggested
+[2026-03-17T21:13:49.263Z] GET /api/posts
+[2026-03-17T21:13:49.270Z] GET /api/events
+[2026-03-17T21:13:49.313Z] GET /api/auth/me
+[2026-03-17T21:13:49.780Z] GET /api/users/profile/suggested
+[2026-03-17T21:13:49.787Z] GET /api/events
+[2026-03-17T21:13:49.879Z] GET /api/posts
+[2026-03-17T21:13:49.910Z] GET /api/users/profile/suggested
+[2026-03-17T21:13:49.916Z] GET /api/events
+[2026-03-17T21:13:49.925Z] GET /api/posts
+[2026-03-17T21:13:49.973Z] GET /api/users/profile/suggested
+[2026-03-17T21:13:49.979Z] GET /api/events
+[2026-03-17T21:13:49.990Z] GET /api/posts
+[2026-03-17T21:15:40.859Z] GET /api/groups/web-development-prep-0XA0RD
+[2026-03-17T21:15:40.871Z] GET /api/groups/web-development-prep-0XA0RD/posts
+[2026-03-17T21:15:40.874Z] GET /api/groups/web-development-prep-0XA0RD/members
+[2026-03-17T21:15:43.968Z] GET /api/groups/web-development-prep-0XA0RD
+[2026-03-17T21:15:43.975Z] GET /api/resources/group/web-development-prep-0XA0RD
+[2026-03-17T21:15:50.492Z] GET /api/users/profile/activity
+[2026-03-17T21:41:38.794Z] GET /api/auth/me
+[2026-03-17T21:41:40.111Z] GET /api/users/profile/groups
+[2026-03-17T21:41:40.148Z] GET /api/users/profile/suggested
+[2026-03-17T21:41:40.171Z] GET /api/events
+[2026-03-17T21:41:40.207Z] GET /api/posts
+[2026-03-17T21:41:43.300Z] GET /api/auth/me
+[2026-03-17T21:41:43.600Z] GET /api/users/profile/groups
+[2026-03-17T21:41:43.611Z] GET /api/users/profile/suggested
+[2026-03-17T21:41:43.620Z] GET /api/events
+[2026-03-17T21:41:43.629Z] GET /api/posts
+[2026-03-17T21:41:44.254Z] GET /api/auth/me
+[2026-03-17T21:41:44.645Z] GET /api/users/profile/groups
+[2026-03-17T21:41:44.652Z] GET /api/users/profile/activity
+[2026-03-18T02:11:04.548Z] GET /api/auth/me
+[2026-03-18T02:25:05.688Z] GET /api/auth/me
+[2026-03-18T02:25:07.736Z] GET /api/auth/me
+[2026-03-18T02:25:08.005Z] GET /api/auth/me
+[2026-03-18T03:21:46.422Z] GET /api/auth/me
+[2026-03-18T03:22:11.012Z] GET /api/auth/me
+[2026-03-18T03:22:11.055Z] GET /api/auth/me
+[2026-03-18T03:22:13.038Z] GET /api/auth/me
+[2026-03-18T03:22:13.941Z] GET /api/auth/me
+[2026-03-18T05:45:36.635Z] GET /api/auth/me
+[2026-03-18T05:45:36.815Z] GET /api/auth/me
+[2026-03-18T05:45:39.145Z] GET /api/auth/me
+[2026-03-18T05:45:39.872Z] GET /api/auth/me
+[2026-03-18T05:50:46.640Z] GET /api/auth/me
+[2026-03-18T05:51:13.312Z] GET /api/auth/me
+[2026-03-18T05:51:13.398Z] GET /api/auth/me
+[2026-03-18T05:51:14.651Z] GET /api/auth/me
+[2026-03-18T05:51:16.137Z] GET /api/auth/me
+[2026-03-18T05:51:36.565Z] GET /api/auth/me
+[2026-03-18T05:51:37.040Z] GET /api/auth/me
+[2026-03-18T05:51:37.214Z] GET /api/auth/me

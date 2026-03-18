@@ -1,12 +1,17 @@
 const User = require('../models/User');
+const Post = require('../models/Post');
 const jwt = require('jsonwebtoken');
 
 // Generate JWT and set cookie
-const sendTokenResponse = (user, statusCode, res) => {
+const sendTokenResponse = async (user, statusCode, res) => {
     // Create token
     const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, {
         expiresIn: '30d'
     });
+
+    // Calculate total likes from all posts by user for fresh stats
+    const posts = await Post.find({ author: user._id });
+    const totalPostLikes = posts.reduce((acc, current) => acc + (current.likes?.length || 0), 0);
 
     const isProduction = process.env.NODE_ENV === 'production' || process.env.RAILWAY_ENVIRONMENT || true;
     const options = {
@@ -35,7 +40,11 @@ const sendTokenResponse = (user, statusCode, res) => {
                 followers: user.followers || [],
                 following: user.following || [],
                 interviews: user.interviews || [],
-                quizzes: user.quizzes || []
+                quizzes: user.quizzes || [],
+                totalPostLikes: totalPostLikes,
+                profileViews: user.profileViews || 0,
+                savedPosts: user.savedPosts || [],
+                joinedGroups: user.joinedGroups || []
             }
         });
 };
@@ -52,7 +61,7 @@ exports.register = async (req, res, next) => {
             password
         });
 
-        sendTokenResponse(user, 201, res);
+        await sendTokenResponse(user, 201, res);
     } catch (err) {
         res.status(400).json({ success: false, error: err.message });
     }
@@ -84,7 +93,7 @@ exports.login = async (req, res, next) => {
             return res.status(401).json({ success: false, error: 'Invalid credentials' });
         }
 
-        sendTokenResponse(user, 200, res);
+        await sendTokenResponse(user, 200, res);
     } catch (err) {
         res.status(400).json({ success: false, error: err.message });
     }
@@ -113,17 +122,29 @@ exports.logout = async (req, res, next) => {
 // @access  Private
 exports.getMe = async (req, res, next) => {
     try {
-        const user = await User.findById(req.user.id);
+        const user = await User.findById(req.user.id)
+            .populate('followers', 'name avatar headline userId')
+            .populate('following', 'name avatar headline userId');
 
         if (!user) {
             return res.status(404).json({ success: false, error: 'User not found' });
         }
 
+        // Calculate total likes from all posts by user
+        const posts = await Post.find({ author: req.user.id });
+        const totalPostLikes = posts.reduce((acc, current) => acc + (current.likes?.length || 0), 0);
+
+        // Convert to plain object to add virtuals/custom fields
+        const userData = user.toObject();
+        userData.totalPostLikes = totalPostLikes;
+        userData.profileViews = user.profileViews || 0;
+
         res.status(200).json({
             success: true,
-            user
+            user: userData
         });
     } catch (err) {
+        console.error(err);
         res.status(500).json({ success: false, error: 'Server Error' });
     }
 };
@@ -162,7 +183,7 @@ exports.oneTapLogin = async (req, res) => {
             });
         }
 
-        sendTokenResponse(user, 200, res);
+        await sendTokenResponse(user, 200, res);
     } catch (err) {
         console.error(err);
         res.status(400).json({ success: false, error: 'Google authentication failed' });

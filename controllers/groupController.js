@@ -5,6 +5,7 @@ const Resource = require('../models/Resource');
 const { cloudinary } = require('../config/cloudinary');
 const supabase = require('../config/supabase');
 const streamifier = require('streamifier');
+const { createNotification } = require('./notificationController');
 
 // @desc    Create a group
 // @route   POST /api/groups
@@ -514,6 +515,61 @@ exports.createGroupPost = async (req, res) => {
         await Group.findByIdAndUpdate(group._id, {
             $push: { posts: post._id }
         });
+
+        // Notify all group members
+        const recipients = new Set();
+        
+        // Add creator
+        if (group.creator && group.creator.toString() !== req.user.id) recipients.add(group.creator.toString());
+        
+        // Add admins
+        if (group.admins && group.admins.length > 0) {
+            group.admins.forEach(a => {
+                if (a && a.toString() !== req.user.id) recipients.add(a.toString());
+            });
+        }
+        
+        // Add members
+        if (group.members && group.members.length > 0) {
+            group.members.forEach(m => {
+                if (m && m.user && m.user.toString() !== req.user.id) {
+                    recipients.add(m.user.toString());
+                }
+            });
+        }
+
+        if (recipients.size > 0) {
+            const notifications = Array.from(recipients).map(rid => ({
+                recipient: rid,
+                sender: req.user.id,
+                category: 'groups',
+                type: 'group_post',
+                relatedId: post._id,
+                relatedType: 'Post',
+                groupId: group.groupId,
+                message: `${req.user.name} posted in ${group.name}`
+            }));
+            const Notification = require('../models/Notification');
+            if (global.debugLog) global.debugLog(`📢 Creating ${notifications.length} group post notifications in groupController`);
+            await Notification.insertMany(notifications).then(async (docs) => {
+                if (global.debugLog) global.debugLog(`✅ Saved ${docs.length} notifications to DB`);
+                // Manually trigger socket emission for each notification
+                for (const doc of docs) {
+                    const populatedNotification = await require('../models/Notification').findById(doc._id)
+                        .populate('sender', 'name avatar userId');
+                    const { getIO } = require('../utils/socketManager');
+                    try {
+                        const io = getIO();
+                        if (global.debugLog) global.debugLog(`🔌 Socket emitting to ${doc.recipient} from groupController`);
+                        io.to(doc.recipient.toString()).emit('new_notification', populatedNotification);
+                    } catch (e) {
+                         if (global.debugLog) global.debugLog(`❌ Socket error in groupController: ${e.message}`);
+                    }
+                }
+            }).catch(err => {
+                if (global.debugLog) global.debugLog(`❌ insertMany error in groupController: ${err.message}`);
+            });
+        }
 
         const populatedPost = await Post.findById(post._id)
             .populate('author', 'name avatar role userId headline')

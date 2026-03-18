@@ -28,7 +28,7 @@ const EventSchema = new mongoose.Schema({
             'Interview Training',
             'Job Opportunity',
             'Current News',
-            'Group Study'
+            'Group Study',
         ]
     },
     theme: {

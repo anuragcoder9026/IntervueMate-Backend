@@ -13,7 +13,9 @@ const {
     repostPost,
     deleteRepost,
     getPostLikes,
-    sharePost
+    sharePost,
+    toggleSavePost,
+    getSavedPosts
 } = require('../controllers/postController');
 
 const router = express.Router();
@@ -29,6 +31,8 @@ router
     .route('/')
     .get(getPosts)
     .post(upload.array('files', 10), createPost);
+
+router.route('/saved').get(getSavedPosts);
 
 router
     .route('/:id')
@@ -47,6 +51,9 @@ router.route('/:id/share').put(sharePost);
 // Comment specific actions
 router.route('/comment/:commentId/like').put(likeComment);
 router.route('/comment/:commentId/reply').post(addReply);
+
+// Save/Saved specific
+router.route('/:id/save').put(toggleSavePost);
 
 // Repost specific
 router.route('/repost/:id').delete(deleteRepost);
