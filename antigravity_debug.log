@@ -974,3 +974,31 @@
 [2026-03-18T05:51:36.565Z] GET /api/auth/me
 [2026-03-18T05:51:37.040Z] GET /api/auth/me
 [2026-03-18T05:51:37.214Z] GET /api/auth/me
+[2026-04-27T10:23:46.510Z] 🚀 Server logging initialized
+[2026-04-27T10:24:46.873Z] GET /api/auth/me
+[2026-04-27T10:24:59.855Z] POST /api/auth/google/onetap
+[2026-04-27T10:25:09.302Z] GET /api/auth/me
+[2026-04-27T10:25:17.591Z] GET /api/users/profile/groups
+[2026-04-27T10:25:17.602Z] GET /api/users/profile/suggested
+[2026-04-27T10:25:17.634Z] GET /api/events
+[2026-04-27T10:25:17.643Z] GET /api/posts
+[2026-04-27T10:26:23.721Z] GET /api/groups/web-development-prep-0XA0RD
+[2026-04-27T10:26:23.732Z] GET /api/groups/web-development-prep-0XA0RD/posts
+[2026-04-27T10:26:23.740Z] GET /api/groups/web-development-prep-0XA0RD/members
+[2026-04-27T10:27:25.126Z] GET /api/users/profile/suggested
+[2026-04-27T10:27:25.141Z] GET /api/events
+[2026-04-27T10:27:25.150Z] GET /api/posts
+[2026-04-27T10:27:32.010Z] GET /api/groups/web-development-prep-0XA0RD
+[2026-04-27T10:27:32.018Z] GET /api/groups/web-development-prep-0XA0RD/posts
+[2026-04-27T10:27:32.022Z] GET /api/groups/web-development-prep-0XA0RD/members
+[2026-04-27T10:27:55.158Z] GET /api/users/profile/suggested
+[2026-04-27T10:27:55.168Z] GET /api/users/profile/suggested
+[2026-04-27T10:28:00.441Z] GET /api/groups/web-development-prep-0XA0RD
+[2026-04-27T10:28:02.031Z] GET /api/groups/web-development-prep-0XA0RD/posts
+[2026-04-27T10:28:02.043Z] GET /api/groups/web-development-prep-0XA0RD/members
+[2026-04-27T10:28:17.340Z] GET /api/events
+[2026-04-27T10:28:25.193Z] GET /api/posts
+[2026-04-27T10:28:25.203Z] GET /api/groups?excludeUser=69a354f470750278fdbaf425
+[2026-04-27T10:28:30.466Z] GET /api/groups/featured?excludeUser=69a354f470750278fdbaf425
+[2026-04-27T10:28:32.051Z] GET /api/users/profile/suggested
+[2026-04-27T10:29:05.625Z] 🚀 Server logging initialized
